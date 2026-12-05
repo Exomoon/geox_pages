@@ -512,33 +512,21 @@ L.control.scale({imperial: false, position: 'bottomleft'}).addTo(map);
 
 const basemaps = {
   ocean: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}', {
-    maxZoom: 13,
+    maxNativeZoom: 10,
+    maxZoom: 14,
     noWrap: true,
     attribution: '© Esri, GEBCO, NOAA'
   }),
-  carto_dark_nolabels: L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png', {
-    maxZoom: 19,
+  shaded: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Shaded_Relief/MapServer/tile/{z}/{y}/{x}', {
+    maxNativeZoom: 10,
+    maxZoom: 14,
     noWrap: true,
-    subdomains: 'abcd',
-    attribution: '© OpenStreetMap, © CARTO'
-  }),
-  carto_dark: L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-    maxZoom: 19,
-    noWrap: true,
-    subdomains: 'abcd',
-    attribution: '© OpenStreetMap, © CARTO'
-  }),
-  osm: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    noWrap: true,
-    attribution: '© OpenStreetMap contributors'
+    attribution: '© Esri'
   })
 };
 const basemapMeta = {
   ocean: { sv: 'Havsbottenrelief (Esri GEBCO/NOAA)', en: 'Ocean relief (Esri GEBCO/NOAA)' },
-  carto_dark_nolabels: { sv: 'CARTO Dark (utan etiketter)', en: 'CARTO Dark (no modern labels)' },
-  carto_dark: { sv: 'CARTO Dark (med etiketter)', en: 'CARTO Dark (with labels)' },
-  osm: { sv: 'OpenStreetMap · visningsdetalj varierar', en: 'OpenStreetMap · display detail varies' }
+  shaded: { sv: 'Terrängrelief utan etiketter (Esri)', en: 'Shaded Relief, no labels (Esri)' }
 };
 let savedBasemap = 'ocean';
 try { savedBasemap = localStorage.getItem('palaeocoast_basemap') || 'ocean'; } catch {}
@@ -570,11 +558,24 @@ if ($('basemapSelect')) {
 }
 updateBasemapQualityLabel();
 
+map.createPane('terrain'); map.getPane('terrain').style.zIndex = 405;
 map.createPane('resultA'); map.getPane('resultA').style.zIndex = 410;
 map.createPane('resultB'); map.getPane('resultB').style.zIndex = 420;
 map.createPane('relief'); map.getPane('relief').style.zIndex = 425;
+map.createPane('masks'); map.getPane('masks').style.zIndex = 426;
+map.createPane('geodata'); map.getPane('geodata').style.zIndex = 430;
 map.createPane('process'); map.getPane('process').style.zIndex = 430;
-map.createPane('terrain'); map.getPane('terrain').style.zIndex = 405;
+map.createPane('coastlines'); map.getPane('coastlines').style.zIndex = 435;
+map.createPane('markers'); map.getPane('markers').style.zIndex = 440;
+
+function paneForLayer(name) {
+  if (name === 'paleo_elevation') return 'terrain';
+  if (name === 'bathymetric_relief') return 'relief';
+  if (name === 'coastline' || name === 'modern_coastline') return 'coastlines';
+  if (name === 'shelf_80_100' || name === 'basins' || name === 'sensitivity' || name === 'class_difference') return 'masks';
+  if (name === 'hanebuth_cores' || name === 'land_motion_symbols') return 'markers';
+  return 'geodata';
+}
 
 function t(key) {
   return translations[state.lang]?.[key] || translations.sv?.[key] || document.querySelector(`[data-i18n="${key}"]`)?.dataset.sv || key;
@@ -723,7 +724,7 @@ function addImage(key, info, pane = 'process', opacity = .8) {
 
   const nextLayer = isTile
     ? new SparseTileLayer(info.tiles, {pane, opacity, interactive: false, noWrap: Boolean(info.bounds), bounds: info.bounds, minNativeZoom: info.min_native_zoom || 1, maxNativeZoom: info.max_native_zoom || 13, maxZoom: 16, tileRanges: info.tile_ranges, className: 'model-raster'})
-    : L.imageOverlay(info.url.includes('?') ? info.url : `${info.url}?v=20261109_v3`, info.bounds, {pane, opacity, interactive: false, crossOrigin: false, className: 'model-raster'});
+    : L.imageOverlay(info.url.includes('?') ? info.url : `${info.url}?v=20261205_v4`, info.bounds, {pane, opacity, interactive: false, crossOrigin: false, className: 'model-raster'});
 
   if (trans.pending) {
     if (map.hasLayer(trans.pending)) map.removeLayer(trans.pending);
@@ -821,7 +822,7 @@ function renderMotionSymbols(opacity = 1) {
       iconSize: [size, size], iconAnchor: [size / 2, size / 2],
       html: `<span class="motion-symbol ${positive ? 'uplift' : 'subsidence'} level-${level}" style="--symbol-size:${size}px;opacity:${opacity}" aria-hidden="true">${glyph}</span>`
     });
-    L.marker([symbol.lat, symbol.lon], {icon, pane: 'process', keyboard: false})
+    L.marker([symbol.lat, symbol.lon], {icon, pane: 'markers', keyboard: false})
       .bindPopup(`<div class="motion-popup"><span class="motion-popup-symbol ${positive ? 'uplift' : 'subsidence'} level-${level}">${glyph}</span><div><small>${subtitle}</small><strong>${motionType} · ${valueLabel}</strong><p>${explanation} · ${magLabel} ${state.lang === 'en' ? 'magnitude' : 'magnitud'}.</p></div></div>`)
       .addTo(group);
   });
@@ -835,18 +836,20 @@ function refreshMotionSymbols() {
 }
 function renderResult() {
   const frame = state.frame;
+  const isDeGroeve = ['global_degroeve', 'sundaland_degroeve'].includes(state.scenario.id);
+  const baseOpacity = isDeGroeve ? .92 : .76;
   if (state.mode === 'full') {
     removeMapLayer('state_sea');
     removeMapLayer('class_difference');
-    addImage('state_full', frame.layers.state_full, 'resultB', .76);
+    addImage('state_full', frame.layers.state_full, 'resultB', baseOpacity);
   } else if (state.mode === 'sea') {
     removeMapLayer('state_full');
     removeMapLayer('class_difference');
-    addImage('state_sea', frame.layers.state_sea, 'resultA', .76);
+    addImage('state_sea', frame.layers.state_sea, 'resultA', baseOpacity);
   } else if (state.mode === 'difference') {
     removeMapLayer('state_sea');
     addImage('state_full', frame.layers.state_full, 'resultB', .48);
-    if (frame.changed_cells > 0) addImage('class_difference', frame.layers.class_difference, 'process', .98);
+    if (frame.changed_cells > 0) addImage('class_difference', frame.layers.class_difference, 'masks', .98);
     else removeMapLayer('class_difference');
   }
 }
@@ -892,7 +895,7 @@ async function addVector(name, info, opacity) {
     removeMapLayer(name);
     const isCores = name === 'hanebuth_cores';
     const layer = L.geoJSON(data, {
-      pane: 'process', interactive: true,
+      pane: paneForLayer(name), interactive: true,
       style: feature => vectorStyle(name, opacity, feature),
       pointToLayer: (feature, latlng) => {
         return L.circleMarker(latlng, {
@@ -986,8 +989,7 @@ function toggleProcess(name, on, opacity) {
     const display = processDisplay(name);
     if (display.isVector) addVector(name, display.info, opacity);
     else if (name !== 'land_motion' || !['markers', 'off'].includes(state.layerSettings.get(name)?.visual)) {
-      const pane = (name === 'paleo_elevation') ? 'terrain' : (name === 'bathymetric_relief') ? 'relief' : 'process';
-      addImage(name, display.info, pane, name === 'land_motion' ? opacity * .24 : opacity);
+      addImage(name, display.info, paneForLayer(name), name === 'land_motion' ? opacity * .24 : opacity);
     }
     if (name === 'land_motion' && !['surface', 'off'].includes(state.layerSettings.get(name)?.visual)) {
       renderMotionSymbols(opacity);
@@ -1177,8 +1179,10 @@ function setRegion(regionId, preferredScenario = null, fit = true) {
   if (!scenarios.length) return;
   clearAllMapLayers();
   state.regionId = regionId;
+  const reliefPane = map.getPane('relief');
+  if (reliefPane) reliefPane.style.zIndex = ['global', 'sundaland'].includes(regionId) ? 402 : 425;
   const bathymetricSetting = state.layerSettings.get('bathymetric_relief');
-  if (bathymetricSetting) bathymetricSetting.enabled = (regionId !== 'sundaland');
+  if (bathymetricSetting) bathymetricSetting.enabled = true;
   document.querySelectorAll('[data-region]').forEach(button => button.classList.toggle('active', button.dataset.region === regionId));
   $('scenario').innerHTML = scenarios.map(s => `<option value="${s.id}">${(scenarioUi[state.lang] || scenarioUi.sv)?.[s.id]?.name || s.name}</option>`).join('');
   const fallbackScenario = defaultScenarioForRegion[regionId] || scenarios[0].id;

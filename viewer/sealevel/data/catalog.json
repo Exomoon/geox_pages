@@ -113,6 +113,9 @@
           180.0
         ]
       ],
+      "resolution_m": 11000,
+      "source_resolution": "De Groeve et al. (2022) 6 bågminuters översikt (~11 km)",
+      "crs": "EPSG:3857 (Web Mercator) / EPSG:4326",
       "model_resolution": "Globalt grid · 6 bågminuter översikt / 2 bågminuter analys",
       "terrain_source": "GEBCO 2021 + SELEN4 GIA RSL (De Groeve 2022)",
       "frames": [
@@ -2117,10 +2120,7 @@
           },
           "changed_cells": 0
         }
-      ],
-      "resolution_m": 11000,
-      "source_resolution": "De Groeve et al. (2022) 6 bågminuters översikt (~11 km)",
-      "crs": "EPSG:3857 (Web Mercator) / EPSG:4326"
+      ]
     },
     {
       "id": "sundaland_degroeve",
@@ -2137,6 +2137,9 @@
           120.002636
         ]
       ],
+      "resolution_m": 3700,
+      "source_resolution": "GEBCO 2021 2 bågminuter (~3,7 km vid ekvatorn)",
+      "crs": "EPSG:3857 (Web Mercator) / EPSG:4326",
       "model_resolution": "Modellgrid · 2 bågminuter (~3.7 km)",
       "terrain_source": "GEBCO 2021 (2 arcmin) + SELEN4 ICE-5G(VM2) RSL",
       "frames": [
@@ -5429,10 +5432,7 @@
           },
           "changed_cells": 3545
         }
-      ],
-      "resolution_m": 3700,
-      "source_resolution": "GEBCO 2021 2 bågminuter (~3,7 km vid ekvatorn)",
-      "crs": "EPSG:3857 (Web Mercator) / EPSG:4326"
+      ]
     },
     {
       "id": "baseline",
