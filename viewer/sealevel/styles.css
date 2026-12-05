@@ -1788,3 +1788,67 @@ dialog::backdrop {
     opacity: 1;
   }
 }
+
+.core-popup h4 {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: #0b3038;
+}
+.core-popup .core-tag {
+  margin: 0 0 6px;
+  font-size: 11px;
+  color: #fa9a38;
+  font-weight: 600;
+}
+.core-popup table {
+  width: 100%;
+  font-size: 11px;
+  border-collapse: collapse;
+  margin-bottom: 6px;
+}
+.core-popup th {
+  text-align: left;
+  color: #6b8590;
+  padding: 2px 6px 2px 0;
+  font-weight: 500;
+}
+.core-popup td {
+  color: #0b3038;
+}
+.core-popup td.core-val {
+  font-weight: 600;
+}
+.core-popup .core-note {
+  margin: 6px 0;
+  font-size: 10px;
+  line-height: 1.4;
+  color: #496068;
+  border-top: 1px solid #e1e9ec;
+  padding-top: 4px;
+}
+.core-popup .core-link {
+  margin: 4px 0 0;
+  font-size: 11px;
+}
+.core-popup .core-link a {
+  color: #008499;
+  font-weight: 600;
+}
+
+.legend-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.legend-item {
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+.legend-item:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+.legend-item > b {
+  display: block;
+  margin-bottom: 4px;
+}

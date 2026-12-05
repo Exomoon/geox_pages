@@ -106,7 +106,7 @@ const translations = {
     legend: 'Legend',
     resolutionQuality: 'Resolution & quality',
     basemapDetail: 'Basemap',
-    basemapNote: 'OpenStreetMap · display detail varies',
+    basemapNote: 'Ocean relief (Esri GEBCO/NOAA)',
     modelCell: 'Model cell',
     terrainSource: 'Terrain source',
     resolutionWarning: 'Zoom enlarges cells but creates no new terrain information.',
@@ -236,7 +236,7 @@ const translations = {
     legend: 'Teckenförklaring',
     resolutionQuality: 'Upplösning & kvalitet',
     basemapDetail: 'Bakgrundskarta',
-    basemapNote: 'OpenStreetMap · visningsdetalj varierar',
+    basemapNote: 'Havsbottenrelief (Esri GEBCO/NOAA)',
     modelCell: 'Modellcell',
     terrainSource: 'Terrängunderlag',
     resolutionWarning: 'Zoom visar cellerna större men skapar ingen ny terränginformation.',
@@ -448,7 +448,11 @@ const sourceResolutionTranslations = {
     'GEBCO 2020 · cirka 1 bågminut i denna Europaöversikt': 'GEBCO 2020 · approx. 1 arcmin in European overview',
     'GEBCO 2020 cirka 1 bågminut; ICE-6G_C-korrektionens faktiska upplösning är 1 grad': 'GEBCO 2020 ~1 arcmin; ICE-6G_C native resolution 1°',
     'EMODnet DTM 2024 · 1/4 bågminut i denna export (cirka 270 × 460 m); modellcell 450 m': 'EMODnet DTM 2024 · 1/4 arcmin export (~270 × 460 m); model cell 450 m',
-    'EMODnet-export cirka 270 × 460 m; ICE-6G_C-korrektionens faktiska upplösning är 1 grad': 'EMODnet export ~270 × 460 m; ICE-6G_C native resolution 1°'
+    'EMODnet-export cirka 270 × 460 m; ICE-6G_C-korrektionens faktiska upplösning är 1 grad': 'EMODnet export ~270 × 460 m; ICE-6G_C native resolution 1°',
+    'De Groeve et al. (2022) 6 bågminuters översikt (~11 km)': 'De Groeve et al. (2022) 6-arcmin global overview (~11 km)',
+    'GEBCO 2021 2 bågminuter (~3,7 km vid ekvatorn)': 'GEBCO 2021 2 arcmin (~3.7 km at equator)',
+    'Globalt grid · 6 bågminuter översikt / 2 bågminuter analys': 'Global grid · 6 arcmin overview / 2 arcmin focus',
+    'Modellgrid · 2 bågminuter (~3.7 km)': 'Model grid · 2 arcmin (~3.7 km)'
   }
 };
 
@@ -512,6 +516,12 @@ const basemaps = {
     noWrap: true,
     attribution: '© Esri, GEBCO, NOAA'
   }),
+  carto_dark_nolabels: L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png', {
+    maxZoom: 19,
+    noWrap: true,
+    subdomains: 'abcd',
+    attribution: '© OpenStreetMap, © CARTO'
+  }),
   carto_dark: L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
     maxZoom: 19,
     noWrap: true,
@@ -524,24 +534,41 @@ const basemaps = {
     attribution: '© OpenStreetMap contributors'
   })
 };
+const basemapMeta = {
+  ocean: { sv: 'Havsbottenrelief (Esri GEBCO/NOAA)', en: 'Ocean relief (Esri GEBCO/NOAA)' },
+  carto_dark_nolabels: { sv: 'CARTO Dark (utan etiketter)', en: 'CARTO Dark (no modern labels)' },
+  carto_dark: { sv: 'CARTO Dark (med etiketter)', en: 'CARTO Dark (with labels)' },
+  osm: { sv: 'OpenStreetMap · visningsdetalj varierar', en: 'OpenStreetMap · display detail varies' }
+};
 let savedBasemap = 'ocean';
 try { savedBasemap = localStorage.getItem('palaeocoast_basemap') || 'ocean'; } catch {}
-let currentBasemap = basemaps[savedBasemap] || basemaps.ocean;
+if (!basemaps[savedBasemap]) savedBasemap = 'ocean';
+let currentBasemap = basemaps[savedBasemap];
 currentBasemap.addTo(map);
 
+function updateBasemapQualityLabel() {
+  const key = $('basemapSelect')?.value || savedBasemap || 'ocean';
+  const entry = basemapMeta[key] || basemapMeta.ocean;
+  setText('qualityBasemap', entry[state.lang] || entry.sv);
+}
+
 function setBasemap(key) {
-  if (!basemaps[key] || basemaps[key] === currentBasemap) return;
-  map.removeLayer(currentBasemap);
-  currentBasemap = basemaps[key];
-  currentBasemap.addTo(map);
-  currentBasemap.bringToBack();
+  if (!basemaps[key]) return;
+  if (basemaps[key] !== currentBasemap) {
+    map.removeLayer(currentBasemap);
+    currentBasemap = basemaps[key];
+    currentBasemap.addTo(map);
+    currentBasemap.bringToBack();
+  }
   if ($('basemapSelect')) $('basemapSelect').value = key;
+  updateBasemapQualityLabel();
   try { localStorage.setItem('palaeocoast_basemap', key); } catch {}
 }
 if ($('basemapSelect')) {
   $('basemapSelect').value = savedBasemap;
   $('basemapSelect').onchange = (e) => setBasemap(e.target.value);
 }
+updateBasemapQualityLabel();
 
 map.createPane('resultA'); map.getPane('resultA').style.zIndex = 410;
 map.createPane('resultB'); map.getPane('resultB').style.zIndex = 420;
@@ -888,17 +915,17 @@ async function addVector(name, info, opacity) {
           const doi = props.doi || '10.1594/PANGAEA.869934';
           const popupContent = `
             <div class="core-popup">
-              <h4 style="margin:0 0 4px;font-size:13px;color:#0b3038">${title}</h4>
-              <p class="core-tag" style="margin:0 0 6px;font-size:11px;color:#fa9a38;font-weight:600">${isEn ? 'Sunda Shelf Sediment Core · SO115' : 'Sedimentkärna · Sundasockeln (SO115)'}</p>
-              <table style="width:100%;font-size:11px;border-collapse:collapse;margin-bottom:6px">
-                <tr><th style="text-align:left;color:#6b8590;padding:2px 0">${isEn ? 'Water depth' : 'Vattendjup'}</th><td style="font-weight:600;color:#0b3038">${depth}</td></tr>
-                <tr><th style="text-align:left;color:#6b8590;padding:2px 0">${isEn ? 'Core recovery' : 'Kärnlängd'}</th><td style="font-weight:600;color:#0b3038">${rec}</td></tr>
-                <tr><th style="text-align:left;color:#6b8590;padding:2px 0">${isEn ? 'Device' : 'Provtagare'}</th><td style="color:#0b3038">${props.device || 'Gravity corer'}</td></tr>
-                <tr><th style="text-align:left;color:#6b8590;padding:2px 0">${isEn ? 'Facies / Unit' : 'Facies / Lager'}</th><td style="color:#0b3038">${unit}</td></tr>
-                <tr><th style="text-align:left;color:#6b8590;padding:2px 0">${isEn ? 'Context' : 'Sammanhang'}</th><td style="color:#0b3038">${isEn ? 'North Sunda River (MWP-1A)' : 'Nord-Sundafloden (MWP-1A)'}</td></tr>
+              <h4>${title}</h4>
+              <p class="core-tag">${isEn ? 'Sunda Shelf Sediment Core · SO115' : 'Sedimentkärna · Sundasockeln (SO115)'}</p>
+              <table>
+                <tr><th>${isEn ? 'Water depth' : 'Vattendjup'}</th><td class="core-val">${depth}</td></tr>
+                <tr><th>${isEn ? 'Core recovery' : 'Kärnlängd'}</th><td class="core-val">${rec}</td></tr>
+                <tr><th>${isEn ? 'Device' : 'Provtagare'}</th><td>${props.device || 'Gravity corer'}</td></tr>
+                <tr><th>${isEn ? 'Facies / Unit' : 'Facies / Lager'}</th><td>${unit}</td></tr>
+                <tr><th>${isEn ? 'Context' : 'Sammanhang'}</th><td>${isEn ? 'North Sunda River (MWP-1A)' : 'Nord-Sundafloden (MWP-1A)'}</td></tr>
               </table>
-              <p style="margin:6px 0;font-size:10px;line-height:1.4;color:#496068;border-top:1px solid #e1e9ec;padding-top:4px"><em>${isEn ? 'Modern bathymetry shows seabed shape. Sediment cores & seismics reveal what lies beneath.' : 'Dagens batymetri visar havsbottnens form. Sedimentkärnor och seismik behövs för att undersöka vad som ligger under den.'}</em></p>
-              <p style="margin:4px 0 0;font-size:11px"><a href="https://doi.org/${doi}" target="_blank" rel="noopener noreferrer" style="color:#008499;font-weight:600">${isEn ? 'View in PANGAEA ↗' : 'Öppna data i PANGAEA ↗'}</a></p>
+              <p class="core-note"><em>${isEn ? 'Modern bathymetry shows seabed shape. Sediment cores & seismics reveal what lies beneath.' : 'Dagens batymetri visar havsbottnens form. Sedimentkärnor och seismik behövs för att undersöka vad som ligger under den.'}</em></p>
+              <p class="core-link"><a href="https://doi.org/${doi}" target="_blank" rel="noopener noreferrer">${isEn ? 'View in PANGAEA ↗' : 'Öppna data i PANGAEA ↗'}</a></p>
             </div>
           `;
           featureLayer.bindPopup(popupContent, {maxWidth: 320});
@@ -968,25 +995,21 @@ function toggleProcess(name, on, opacity) {
   }
   updateLegend(name, on);
 }
-function updateLegend(activeName, on = true) {
-  if (activeName && on === false) activeName = availableProcessNames().find(name => state.layerSettings.get(name)?.enabled && !processDisplay(name).info.empty) || null;
+function renderLegendBlock(activeName) {
   const display = activeName ? processDisplay(activeName) : null;
   const info = display?.info || state.frame.layers[state.mode === 'difference' ? 'class_difference' : state.mode === 'sea' ? 'state_sea' : 'state_full'];
   if (!activeName && state.mode === 'difference' && state.frame.changed_cells === 0) {
     const baseline = state.scenario.id === 'baseline';
-    $('legend').innerHTML = baseline ? `<b>${t('noProcessDiff')}</b><p class="hint">${t('baselineDiffHint')}</p>` : `<b>${t('noDiffZeroBP')}</b><p class="hint">${t('zeroBPDiffHint')}</p>`;
-    return;
+    return baseline ? `<b>${t('noProcessDiff')}</b><p class="hint">${t('baselineDiffHint')}</p>` : `<b>${t('noDiffZeroBP')}</b><p class="hint">${t('zeroBPDiffHint')}</p>`;
   }
   if (info.empty) {
     const title = activeName ? layerLabel(activeName, display) : baseLayerTitle(state.mode);
-    $('legend').innerHTML = `<b>${title} · ${formatUnits(info.units)}</b><p class="hint">${t('emptyLayerZeroNote')}</p>`;
-    return;
+    return `<b>${title} · ${formatUnits(info.units)}</b><p class="hint">${t('emptyLayerZeroNote')}</p>`;
   }
   if (activeName === 'land_motion') {
     const scale = motionScale(display.key), low = fmt.format(scale.low), high = fmt.format(scale.high), max = fmt.format(scale.max);
     const to = state.lang === 'en' ? 'to' : 'till';
-    $('legend').innerHTML = `<b>${t('upliftSubsidence')} · ${formatUnits(info.units)}</b><div class="motion-symbol-explanation"><span><i class="motion-key uplift level-medium">+</i> ${t('warmUplift')}</span><span><i class="motion-key subsidence level-medium">+</i> ${t('blueSubsidence')}</span></div><div class="motion-legend"><span class="motion-key subsidence level-high">+</span><small>−${max} ${to} −${high}</small><span class="motion-key subsidence level-medium">+</span><small>−${high} ${to} −${low}</small><span class="motion-key subsidence level-low">+</span><small>−${low} ${to} 0</small><span class="motion-key uplift level-low">+</span><small>0 ${to} +${low}</small><span class="motion-key uplift level-medium">+</span><small>+${low} ${to} +${high}</small><span class="motion-key uplift level-high">+</span><small>+${high} ${to} +${max}</small></div><div class="gradient" style="background:linear-gradient(90deg,#344b89,#9cadd3,#f3efe1,#e5a08f,#8f382e)"></div><p class="legend-note">${display.isRate ? t('zeroBPNote') : t('fixedSymbolNote')}</p>`;
-    return;
+    return `<b>${t('upliftSubsidence')} · ${formatUnits(info.units)}</b><div class="motion-symbol-explanation"><span><i class="motion-key uplift level-medium">+</i> ${t('warmUplift')}</span><span><i class="motion-key subsidence level-medium">+</i> ${t('blueSubsidence')}</span></div><div class="motion-legend"><span class="motion-key subsidence level-high">+</span><small>−${max} ${to} −${high}</small><span class="motion-key subsidence level-medium">+</span><small>−${high} ${to} −${low}</small><span class="motion-key subsidence level-low">+</span><small>−${low} ${to} 0</small><span class="motion-key uplift level-low">+</span><small>0 ${to} +${low}</small><span class="motion-key uplift level-medium">+</span><small>+${low} ${to} +${high}</small><span class="motion-key uplift level-high">+</span><small>+${high} ${to} +${max}</small></div><div class="gradient" style="background:linear-gradient(90deg,#344b89,#9cadd3,#f3efe1,#e5a08f,#8f382e)"></div><p class="legend-note">${display.isRate ? t('zeroBPNote') : t('fixedSymbolNote')}</p>`;
   }
   if (info.kind === 'ice' || info.kind === 'drainage') {
     const title = layerLabel(activeName, display);
@@ -995,24 +1018,48 @@ function updateLegend(activeName, on = true) {
       const labels = state.lang === 'en'
         ? ['Maximum published extent', 'Most credible extent', 'Minimum published extent']
         : ['Största publicerade utbredning', 'Mest trovärdig utbredning', 'Minsta publicerade utbredning'];
-      $('legend').innerHTML = `<b>${title}</b><div class="ice-uncertainty-legend"><span class="ice-key ice-max"></span><small>${labels[0]}</small><span class="ice-key ice-mc"></span><small>${labels[1]}</small><span class="ice-key ice-min"></span><small>${labels[2]}</small></div><p class="legend-note">${detail}</p>`;
-      return;
+      return `<b>${title}</b><div class="ice-uncertainty-legend"><span class="ice-key ice-max"></span><small>${labels[0]}</small><span class="ice-key ice-mc"></span><small>${labels[1]}</small><span class="ice-key ice-min"></span><small>${labels[2]}</small></div><p class="legend-note">${detail}</p>`;
     }
     const color = info.kind === 'ice' ? '#dff2f7' : '#3aa6b7';
-    $('legend').innerHTML = `<div class="legend-row"><i class="swatch" style="background:${color};border:1px solid #307a8b"></i>${title}</div><p class="legend-note">${detail}</p>`;
-    return;
+    return `<div class="legend-row"><i class="swatch" style="background:${color};border:1px solid #307a8b"></i>${title}</div><p class="legend-note">${detail}</p>`;
   }
-  if (info.kind === 'state') $('legend').innerHTML = `<div class="legend-row"><i class="swatch" style="background:#d3c091"></i>${t('land')}</div><div class="legend-row"><i class="swatch" style="background:#155870"></i>${t('connectedSea')}</div><p class="legend-note">${t('closedBasinsSeparate')}</p>`;
-  else if (['diverging', 'positive', 'terrain', 'relief'].includes(info.kind)) {
+  if (info.kind === 'cores') {
+    const title = layerLabel(activeName, display);
+    return `<div class="legend-row"><i class="swatch" style="background:#fa9a38;border-radius:50%;border:2px solid #ffffff"></i>${title}</div>`;
+  }
+  if (info.kind === 'state') {
+    return `<div class="legend-row"><i class="swatch" style="background:#d3c091"></i>${t('land')}</div><div class="legend-row"><i class="swatch" style="background:#155870"></i>${t('connectedSea')}</div><p class="legend-note">${t('closedBasinsSeparate')}</p>`;
+  }
+  if (['diverging', 'positive', 'terrain', 'relief'].includes(info.kind)) {
     const gradients = {paleo_elevation: 'linear-gradient(90deg,#10384b,#4f93a0,#d9c89e,#8da672,#8a725e,#e8e3d8)', bathymetric_relief: 'linear-gradient(90deg,#041024,#10446c,#2c7394,#4bb0b9,#90d9cf)', terrain_change: 'linear-gradient(90deg,#4a63a8,#f3efe1,#cb5b3e)', erosion: 'linear-gradient(90deg,#fff4d5,#d04d2e)', deposition: 'linear-gradient(90deg,#eef5c6,#30896f)', land_motion: 'linear-gradient(90deg,#4a63a8,#f3efe1,#cb5b3e)'};
     const title = activeName ? layerLabel(activeName, display) : baseLayerTitle(state.mode);
     const minVal = info.kind === 'relief' ? '-5000 m' : (info.min ?? '');
     const maxVal = info.kind === 'relief' ? '0 m' : (info.max ?? '');
-    $('legend').innerHTML = `<b>${title} · ${formatUnits(info.units)}</b><div class="gradient" style="background:${gradients[activeName] || 'linear-gradient(90deg,#133d59,#d8c89a,#6d5139)'}"></div><div class="legend-scale"><span>${minVal}</span><span>${info.kind === 'diverging' ? '0' : ''}</span><span>${maxVal}</span></div><p class="legend-note">${activeName ? layerDescription(activeName, display) : ''}</p>`;
-  } else {
-    const title = state.mode === 'difference' && !activeName ? t('diffFromSeaOnly') : (activeName ? layerLabel(activeName, display) : baseLayerTitle(state.mode));
-    $('legend').innerHTML = `<div class="legend-row"><i class="swatch" style="background:${info.kind === 'coast' ? '#fff6db' : info.kind === 'basin' ? '#725982' : '#ee7c3f'}"></i>${title}</div>`;
+    return `<b>${title} · ${formatUnits(info.units)}</b><div class="gradient" style="background:${gradients[activeName] || 'linear-gradient(90deg,#133d59,#d8c89a,#6d5139)'}"></div><div class="legend-scale"><span>${minVal}</span><span>${info.kind === 'diverging' ? '0' : ''}</span><span>${maxVal}</span></div><p class="legend-note">${activeName ? layerDescription(activeName, display) : ''}</p>`;
   }
+  const title = state.mode === 'difference' && !activeName ? t('diffFromSeaOnly') : (activeName ? layerLabel(activeName, display) : baseLayerTitle(state.mode));
+  const swatchBg = activeName === 'modern_coastline' ? '#ffffff' : activeName === 'shelf_80_100' ? '#36c9c6' : info.kind === 'coast' ? '#ffee91' : info.kind === 'basin' ? '#725982' : '#ee7c3f';
+  return `<div class="legend-row"><i class="swatch" style="background:${swatchBg}"></i>${title}</div>`;
+}
+function updateLegend() {
+  if (!state.frame) return;
+  const activeOverlays = availableProcessNames().filter(name => state.layerSettings.get(name)?.enabled && !processDisplay(name).info.empty);
+  const blocks = [renderLegendBlock(null), ...activeOverlays.map(name => renderLegendBlock(name))];
+  $('legend').innerHTML = `<div class="legend-stack">${blocks.map(html => `<div class="legend-item">${html}</div>`).join('')}</div>`;
+}
+function updateRegionBranding() {
+  const isGlobalEra = ['global', 'sundaland'].includes(state.regionId);
+  setText('brandBadge', isGlobalEra ? '26 ka – 0 BP · De Groeve / SELEN4' : '22 ka – 0 BP · GIA');
+  const regionNames = {
+    global: state.lang === 'en' ? 'GLOBAL' : 'GLOBALT',
+    sundaland: state.lang === 'en' ? 'SUNDA SHELF' : 'SUNDALAND',
+    europe: state.lang === 'en' ? 'EUROPE' : 'EUROPA',
+    aegean: state.lang === 'en' ? 'AEGEAN' : 'EGEISKA HAVET',
+    doggerland: 'DOGGERLAND'
+  };
+  const rLabel = regionNames[state.regionId] || 'EUROPA';
+  const suffix = state.lang === 'en' ? 'EXPERIMENTAL, UNDER DEVELOPMENT' : 'EXPERIMENTELL, UNDER UTVECKLING';
+  setText('eyebrowText', `PALAEOCOAST · ${rLabel} · ${suffix}`);
 }
 function renderFrame(frameOverride = null) {
   state.scenario = currentScenario(); state.frame = frameOverride || currentFrame(); state.resultId = frameOverride?.result_id || null;
@@ -1040,16 +1087,18 @@ function renderFrame(frameOverride = null) {
     setText('modelResolution', `${t('modelGrid')} · ${formattedRes} · ${formatSourceResolution(state.scenario.source_resolution)}`);
     setText('qualityModelCell', `${formattedRes} × ${formattedRes} · ${crsStr}`);
   } else if (state.scenario.model_resolution) {
-    setText('modelResolution', state.scenario.model_resolution);
-    setText('qualityModelCell', `${state.scenario.model_resolution} · ${crsStr}`);
+    const modRes = formatSourceResolution(state.scenario.model_resolution);
+    setText('modelResolution', modRes);
+    setText('qualityModelCell', `${modRes} · ${crsStr}`);
   } else {
     setText('modelResolution', t('modelGrid'));
     setText('qualityModelCell', `— · ${crsStr}`);
   }
   setText('qualityTerrainSource', terrainSrc);
+  updateRegionBranding();
+  updateBasemapQualityLabel();
   renderResult(); buildLayerControls();
-  const activeProcess = [...availableProcessNames()].reverse().find(name => state.layerSettings.get(name)?.enabled && !processDisplay(name).info.empty);
-  updateLegend(activeProcess); clearCell(); updateCalculationControls(); syncMobileControls();
+  updateLegend(); clearCell(); updateCalculationControls(); syncMobileControls();
 }
 function signed(n) { return `${n >= 0 ? '+' : '−'}${fmt.format(Math.abs(n))}`; }
 function normaliseSearch(value) { return value.toLocaleLowerCase('sv-SE').normalize('NFD').replace(/[̀-ͯ]/g, '').trim(); }
@@ -1256,6 +1305,8 @@ function setLanguage(lang) {
   });
   updateMethodContent();
   updateCalculationControls();
+  updateBasemapQualityLabel();
+  updateRegionBranding();
   if (state.catalog) {
     const currentVal = $('scenario').value;
     const scenarios = scenariosForRegion(state.regionId);
@@ -1299,12 +1350,164 @@ function clearCell() {
   $('cellDetails').hidden = true;
   if ($('inundationBox')) $('inundationBox').hidden = true;
 }
+const staticLookupCache = new Map();
+const TARGET_DEGROEVE_AGES = [
+  26000, 24000, 22000, 20000, 19000, 18000, 17000, 16000, 15000,
+  14500, 14000, 13000, 12000, 11500, 11000, 10000, 9000, 8000,
+  7000, 6000, 4000, 2000, 0
+];
+
+function loadLookupPixels(url) {
+  if (!staticLookupCache.has(url)) {
+    staticLookupCache.set(url, new Promise((resolve, reject) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = img.width;
+        canvas.height = img.height;
+        const ctx = canvas.getContext('2d', {willReadFrequently: true});
+        ctx.drawImage(img, 0, 0);
+        resolve({width: img.width, height: img.height, data: ctx.getImageData(0, 0, img.width, img.height).data});
+      };
+      img.onerror = () => reject(new Error(`Could not load lookup ${url}`));
+      img.src = url;
+    }));
+  }
+  return staticLookupCache.get(url);
+}
+
+async function queryStaticDeGroeveCell(slug, lat, lon, age) {
+  const isEn = state.lang === 'en';
+  let row, col, ageCode, depth, sourceLabel, resLabel;
+  let localRslM = null;
+
+  if (slug === 'sundaland_degroeve') {
+    if (lon < 95.0 || lon >= 120.0 || lat <= -10.0 || lat > 12.0) {
+      throw new Error(isEn
+        ? 'Point lies outside the Sundaland focus area (95°–120° E, 10° S–12° N)'
+        : 'Punkten ligger utanför Sundalandområdet (95°–120° E, 10° S–12° N)');
+    }
+    const [cellGrid, rslGrid] = await Promise.all([
+      loadLookupPixels('data/regions/sundaland/cell_lookup.png?v=20261205-3'),
+      loadLookupPixels('data/regions/sundaland/rsl_lookup.png?v=20261205-3').catch(() => null)
+    ]);
+    col = Math.min(cellGrid.width - 1, Math.max(0, Math.floor((lon - 95.0) * 30.0)));
+    row = Math.min(cellGrid.height - 1, Math.max(0, Math.floor((12.0 - lat) * 30.0)));
+    const idx = (row * cellGrid.width + col) * 4;
+    const ageIdx = cellGrid.data[idx];
+    ageCode = ageIdx === 255 ? -9999 : ageIdx * 5;
+    const encDepth = (cellGrid.data[idx + 1] << 8) | cellGrid.data[idx + 2];
+    depth = Math.round(((encDepth * 0.5) - 15000.0) * 10) / 10;
+
+    if (rslGrid) {
+      let epochIdx = TARGET_DEGROEVE_AGES.indexOf(Math.round(age));
+      if (epochIdx < 0) epochIdx = 0;
+      const rslCol = Math.min(rslGrid.width - 1, Math.max(0, Math.floor((lon - 95.0) * 5.0)));
+      const rslRow = Math.min(109, Math.max(0, Math.floor((12.0 - lat) * 5.0)));
+      const y = epochIdx * 110 + rslRow;
+      const rIdx = (y * rslGrid.width + rslCol) * 4;
+      if (rslGrid.data[rIdx + 2] === 0) {
+        const encRsl = (rslGrid.data[rIdx] << 8) | rslGrid.data[rIdx + 1];
+        localRslM = Math.round(encRsl - 32768) / 10.0;
+      }
+    }
+    sourceLabel = 'De Groeve et al. (2022) / GEBCO 2021 + SELEN4 GIA';
+    resLabel = isEn ? '2 arcminutes (~3.7 km at equator)' : '2 bågminuter (~3,7 km vid ekvatorn)';
+  } else if (slug === 'global_degroeve') {
+    if (lat < -90.0 || lat > 90.0) {
+      throw new Error(isEn ? 'Point lies outside global coverage' : 'Punkten ligger utanför det globala området');
+    }
+    const normLon = ((((lon + 180.0) % 360.0) + 360.0) % 360.0) - 180.0;
+    const [ageGrid, bathyGrid] = await Promise.all([
+      loadLookupPixels('data/regions/global/age_lookup.png?v=20261205-3'),
+      loadLookupPixels('data/regions/global/cell_lookup.png?v=20261205-3').catch(() => null)
+    ]);
+    col = Math.min(ageGrid.width - 1, Math.max(0, Math.floor((normLon + 180.0) * 10.0)));
+    row = Math.min(ageGrid.height - 1, Math.max(0, Math.floor((90.0 - lat) * 10.0)));
+    const aIdx = (row * ageGrid.width + col) * 4;
+    const ageIdx = ageGrid.data[aIdx];
+    ageCode = ageIdx === 255 ? -9999 : ageIdx * 5;
+    if (bathyGrid) {
+      const bRow = Math.min(bathyGrid.height - 1, Math.max(0, Math.floor(row / 2)));
+      const bCol = Math.min(bathyGrid.width - 1, Math.max(0, Math.floor(col / 2)));
+      const bIdx = (bRow * bathyGrid.width + bCol) * 4;
+      const encDepth = (bathyGrid.data[bIdx + 1] << 8) | bathyGrid.data[bIdx + 2];
+      depth = Math.round(((encDepth * 5.0) - 15000.0) * 10) / 10;
+    } else {
+      depth = ageCode === 0 ? 0.0 : (ageCode > 0 ? -100.0 : -3000.0);
+    }
+    sourceLabel = 'De Groeve et al. (2022) / GEBCO 2021';
+    resLabel = isEn ? '6-arcmin global overview (~11 km)' : '6 bågminuter global översikt (~11 km)';
+  } else {
+    throw new Error(t('cellSplitRequiresApi'));
+  }
+
+  let isLand, fullClass, fullClassName, lastLandBp, firstSeaBp, inundationInterval;
+  if (ageCode === -9999) {
+    isLand = false; fullClass = 2;
+    fullClassName = 'Hav (permanent djuphav)';
+    lastLandBp = null; firstSeaBp = null;
+    inundationInterval = isEn ? 'Permanent deep ocean since LGM (no subaerial phase)' : 'Permanent djuphav sedan LGM (ingen översvämning)';
+  } else if (ageCode === 0) {
+    isLand = true; fullClass = 1;
+    fullClassName = 'Land';
+    lastLandBp = 0; firstSeaBp = null;
+    inundationInterval = isEn ? 'Exposed today (0 BP / modern baseline)' : 'Torrlagt i dag (0 BP / referensläge)';
+  } else {
+    lastLandBp = Math.round(ageCode * 100);
+    firstSeaBp = lastLandBp - 500;
+    inundationInterval = isEn
+      ? `${lastLandBp} – ${firstSeaBp} BP (last land ${lastLandBp} BP)`
+      : `${lastLandBp} – ${firstSeaBp} BP (sista land ${lastLandBp} BP)`;
+    isLand = ageCode <= (age / 100.0);
+    fullClass = isLand ? 1 : 2;
+    fullClassName = isLand ? 'Land' : 'Hav med kontakt';
+  }
+
+  const slM = age === 0 ? 0.0 : Math.round(-120.0 * (age / 26000.0) * 10) / 10;
+  const giaDriverM = localRslM !== null ? Math.round((localRslM - slM) * 10) / 10 : 0.0;
+  return {
+    lat, lon, row, column: col,
+    today_m: depth,
+    sea_surface_m: slM,
+    local_rsl_m: localRslM,
+    uniform_eustatic_m: slM,
+    gia_driver_m: giaDriverM,
+    full_class: fullClass,
+    full_class_name: fullClassName,
+    is_global: true,
+    last_land_bp: lastLandBp,
+    first_sea_bp: firstSeaBp,
+    inundation_interval: inundationInterval,
+    data_source: sourceLabel,
+    cell_size: resLabel,
+    time_resolution: isEn ? '500 yr (26,000 BP – 0 BP)' : '500 år (26 000 BP – 0 BP)'
+  };
+}
+
 async function inspectCell(latlng) {
   const analysisTrigger = document.querySelector('[data-mobile-panel="cellSection"]');
-  if (!state.api) { $('emptyCell').innerHTML = `<p>${t('cellSplitRequiresApi')}</p>`; if (activeMobilePanel !== 'cellSection') openMobileSheet('cellSection', analysisTrigger); return; }
-  const q = new URLSearchParams({scenario: state.scenario.id, age: state.frame.age_bp, lat: latlng.lat, lon: latlng.lng}); if (state.resultId) q.set('result', state.resultId);
-  const response = await fetch(`/api/cell?${q}`); const data = await response.json();
-  if (!response.ok) { $('emptyCell').innerHTML = `<p>${data.error}</p>`; if (activeMobilePanel !== 'cellSection') openMobileSheet('cellSection', analysisTrigger); return; }
+  const supportsStaticLookup = ['global_degroeve', 'sundaland_degroeve'].includes(state.scenario?.id);
+  let data;
+  if (!state.api) {
+    if (!supportsStaticLookup) {
+      $('emptyCell').innerHTML = `<p>${t('cellSplitRequiresApi')}</p>`;
+      if (activeMobilePanel !== 'cellSection') openMobileSheet('cellSection', analysisTrigger);
+      return;
+    }
+    try {
+      data = await queryStaticDeGroeveCell(state.scenario.id, latlng.lat, latlng.lng, state.frame.age_bp);
+    } catch (err) {
+      $('emptyCell').innerHTML = `<p>${err.message}</p>`;
+      if (activeMobilePanel !== 'cellSection') openMobileSheet('cellSection', analysisTrigger);
+      return;
+    }
+  } else {
+    const q = new URLSearchParams({scenario: state.scenario.id, age: state.frame.age_bp, lat: latlng.lat, lon: latlng.lng}); if (state.resultId) q.set('result', state.resultId);
+    const response = await fetch(`/api/cell?${q}`); data = await response.json();
+    if (!response.ok) { $('emptyCell').innerHTML = `<p>${data.error}</p>`; if (activeMobilePanel !== 'cellSection') openMobileSheet('cellSection', analysisTrigger); return; }
+  }
   $('emptyCell').hidden = true; $('cellDetails').hidden = false;
   setText('cellCoordinates', state.lang === 'en'
     ? `${data.lat.toFixed(5)}°, ${data.lon.toFixed(5)}° · row ${data.row}, col ${data.column}`
@@ -1475,4 +1678,4 @@ document.addEventListener('keydown', event => { if (event.key === 'Escape' && ac
 $('methodButton').onclick = () => $('methodDialog').showModal(); $('closeMethod').onclick = () => $('methodDialog').close();
 $('language').onclick = () => setLanguage(state.lang === 'sv' ? 'en' : 'sv');
 
-fetch(`data/catalog.json?v=${Date.now()}`).then(r => r.json()).then(catalog => { state.catalog = catalog; populate(); detectApi(); }).catch(error => { document.body.innerHTML = `<main style="padding:3rem"><h1>PalaeoCoast kunde inte starta</h1><p>${error.message}</p><p>Kör <code>python web_server.py</code> och öppna den angivna adressen.</p></main>`; });
+fetch('data/catalog.json?v=20261205-3').then(r => r.json()).then(catalog => { state.catalog = catalog; populate(); detectApi(); }).catch(error => { document.body.innerHTML = `<main style="padding:3rem"><h1>PalaeoCoast kunde inte starta</h1><p>${error.message}</p><p>Kör <code>python web_server.py</code> och öppna den angivna adressen.</p></main>`; });
