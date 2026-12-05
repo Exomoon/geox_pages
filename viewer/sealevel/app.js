@@ -1102,28 +1102,38 @@ function configureAnalysisBounds(fit = true) {
   const raw = state.scenario?.analysis_bounds || state.scenario?.bounds || state.frame?.layers?.state_full?.bounds;
   if (!raw) return;
   state.analysisBounds = L.latLngBounds(raw);
+  map.setMinZoom(1);
+  map.setMaxZoom(14);
+  map.setMaxBounds(null);
   if (state.regionId === 'global') {
-    map.setMinZoom(1);
-    map.setMaxZoom(14);
     map.setMaxBounds(L.latLngBounds([[-85.051129, -210.0], [85.051129, 210.0]]));
     if (fit) map.setView([12, 20], 1.5);
     return;
   }
-  map.setMaxZoom(14);
-  map.setMaxBounds(state.analysisBounds.pad(0.12));
   const regionMinZoom = map.getBoundsZoom(state.analysisBounds, false, [8, 8]);
   map.setMinZoom(Math.max(1, regionMinZoom - 1));
   if (fit) map.fitBounds(state.analysisBounds, {padding: [8, 8], animate: false});
+  map.setMaxBounds(state.analysisBounds.pad(0.12));
 }
 function scenariosForRegion(regionId) { return state.catalog.scenarios.filter(scenario => scenario.region_id === regionId); }
+const defaultScenarioForRegion = {
+  global: 'global_degroeve',
+  sundaland: 'sundaland_degroeve',
+  aegean: 'spatial_scenario',
+  europe: 'europe_ice6g_c',
+  doggerland: 'doggerland_overview'
+};
 function setRegion(regionId, preferredScenario = null, fit = true) {
   const scenarios = scenariosForRegion(regionId);
   if (!scenarios.length) return;
   clearAllMapLayers();
   state.regionId = regionId;
+  const bathymetricSetting = state.layerSettings.get('bathymetric_relief');
+  if (bathymetricSetting) bathymetricSetting.enabled = (regionId !== 'sundaland');
   document.querySelectorAll('[data-region]').forEach(button => button.classList.toggle('active', button.dataset.region === regionId));
   $('scenario').innerHTML = scenarios.map(s => `<option value="${s.id}">${(scenarioUi[state.lang] || scenarioUi.sv)?.[s.id]?.name || s.name}</option>`).join('');
-  $('scenario').value = scenarios.some(s => s.id === preferredScenario) ? preferredScenario : scenarios[0].id;
+  const fallbackScenario = defaultScenarioForRegion[regionId] || scenarios[0].id;
+  $('scenario').value = scenarios.some(s => s.id === preferredScenario) ? preferredScenario : fallbackScenario;
   $('time').max = currentScenario().frames.length - 1; $('time').value = 0;
   state.scenario = currentScenario(); configureAnalysisBounds(fit); $('aoiMessage').hidden = true;
   syncMobileControls();
@@ -1261,7 +1271,7 @@ function populate() {
   const params = new URLSearchParams(location.search), requestedScenario = params.get('scenario');
   const requestedScenarioEntry = state.catalog.scenarios.find(s => s.id === requestedScenario);
   const requestedRegion = params.get('region') || requestedScenarioEntry?.region_id || 'aegean';
-  setRegion(requestedRegion, requestedScenario || 'spatial_scenario', false);
+  setRegion(requestedRegion, requestedScenario || defaultScenarioForRegion[requestedRegion] || 'spatial_scenario', false);
   updateMethodContent();
   const requested = params.get('compare');
   const requestedAgeValue = params.get('age'), requestedAge = Number(requestedAgeValue);
@@ -1441,14 +1451,7 @@ map.on('zoomend', refreshMotionSymbols);
 map.on('click', e => inspectCell(e.latlng));
 document.querySelectorAll('[data-region]').forEach(button => button.onclick = () => {
   const region = button.dataset.region;
-  const preferred = {
-    global: 'global_degroeve',
-    sundaland: 'sundaland_degroeve',
-    aegean: 'spatial_scenario',
-    europe: 'europe_overview',
-    doggerland: 'doggerland_overview'
-  }[region];
-  setRegion(region, preferred, true); renderFrame();
+  setRegion(region, defaultScenarioForRegion[region], true); renderFrame();
 });
 const sundaShortcut = $('sundalandShortcut');
 if (sundaShortcut) {
