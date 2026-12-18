@@ -24,7 +24,7 @@ Denna master är portalen och landningssidan för hela GeoX-ekosystemet:
    * `sv.html` — Svenskspråkig startsida.
    * `CNAME` — `geox.dev` (styr domänpeket för produktion).
 2. **Produktkatalog & Datamodell:**
-   * `products.js` — Den centrala datakällan som definierar alla appar i ekosystemet (Mars Explorer, KrisGIS, PalaeoCoast, Sentinel Lab, Valatlas, Områdesatlas, Restidsanalys, UtterIDE).
+   * `products.js` — Den centrala datakällan som definierar alla appar i ekosystemet (Mars Explorer, KrisGIS, PalaeoCoast, Sentinel Lab, Valatlas, Restidsanalys, UtterIDE).
 3. **Specifika Presentationssidor:**
    * `mars.html` — Fördjupad presentationssida och galleri för **GeoX Mars Explorer**.
    * `gis-etl-workflow.html` — Dokumentation av geospatial databehandling och pipelines.

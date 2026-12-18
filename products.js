@@ -10,7 +10,6 @@
  * 2. Applications & Public Data Suite:
  *    - Restidsanalys
  *    - Valatlas
- *    - Områdesatlas
  *    - UtterIDE
  *    - KrisGIS
  */
@@ -140,25 +139,6 @@ export const products = [
     ctaLink: "https://www.valatlas.se",
     isExternal: true,
     tags: ["Officiell valdata", "Valdistrikt & kommuner", "Interaktiva kartor", "Sakfrågor & budget"],
-    featured: true
-  },
-  {
-    id: "omradesatlas",
-    category: "applications",
-    name: "Områdesatlas",
-    eyebrow: "Samhällsstatistik / Områdesdata / Demografi",
-    tagline: "Utforska Sveriges samhälle, ekonomi och geografi genom data och kartor.",
-    description: "Ett interaktivt atlasverktyg som sammanför demografi, socioekonomi, sysselsättning och regionala mönster i jämförbara geografiska områden över hela Sverige.",
-    url: "https://omradesatlas.se",
-    image: "assets/omradesatlas-preview.png",
-    status: "LIVE",
-    statusVariant: "live",
-    accentColor: "#38BDF8",
-    accentGlow: "rgba(56, 189, 248, 0.16)",
-    ctaText: "Öppna Områdesatlas",
-    ctaLink: "https://omradesatlas.se",
-    isExternal: true,
-    tags: ["Socioekonomi & demografi", "Kommunjämförelser", "Interaktiva kartor", "Offentlig statistik"],
     featured: true
   },
   {

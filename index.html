@@ -5,48 +5,139 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>GeoX — Where location meets data</title>
+  <title>GeoX | GIS, FME &amp; Data Integration</title>
   <meta name="description"
-    content="GeoX is an independent development identity for projects exploring the intersection of geospatial engineering, planetary raster labs, data integration and digital products. Created by Ronnie Utter.">
-  <meta name="keywords"
-    content="GeoX, Mars Explorer, Raster Lab, Sentinel-2, PalaeoCoast, Restidsanalys, Valatlas, Områdesatlas, UtterIDE, KrisGIS, geospatial engineering, GIS, spatial analysis, Ronnie Utter">
+    content="Swedish specialist consultancy in GIS, FME, data integration and software development, founded by Ronnie Utter. Developer of Restidsanalys.">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+  <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="canonical" href="https://geox.dev">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
+  <link rel="canonical" href="https://geox.dev/">
+  <link rel="alternate" hreflang="en" href="https://geox.dev/">
+  <link rel="alternate" hreflang="sv" href="https://geox.dev/sv.html">
+  <link rel="alternate" hreflang="x-default" href="https://geox.dev/">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="GeoX — Where location meets data">
+  <meta property="og:title" content="GeoX | GIS, FME &amp; Data Integration">
   <meta property="og:description"
-    content="Geospatial engineering, planetary raster labs, data integration and digital applications. Independent projects by Ronnie Utter.">
-  <meta property="og:url" content="https://geox.dev">
+    content="Swedish specialist consultancy in GIS, FME, data integration and software development, founded by Ronnie Utter. Developer of Restidsanalys.">
+  <meta property="og:url" content="https://geox.dev/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="GeoX">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="sv_SE">
+  <meta property="og:image" content="https://geox.dev/assets/video/hero-poster.jpg">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="GeoX — Where location meets data">
+  <meta name="twitter:title" content="GeoX | GIS, FME &amp; Data Integration">
   <meta name="twitter:description"
-    content="Geospatial engineering, planetary raster labs, data integration and digital applications. Independent projects by Ronnie Utter.">
+    content="Swedish specialist consultancy in GIS, FME, data integration and software development, founded by Ronnie Utter. Developer of Restidsanalys.">
+  <meta name="twitter:image" content="https://geox.dev/assets/video/hero-poster.jpg">
 
-  <!-- Typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css?v=20261017-cap">
+  <!-- Typography: Locally hosted Inter in style.css (no external font requests) -->
+  <link rel="stylesheet" href="style.css?v=20261218-co">
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "GeoX",
-    "url": "https://geox.dev",
-    "description": "Geospatial engineering, planetary raster labs, data integration and digital products. Independent projects by Ronnie Utter.",
-    "author": {
-      "@type": "Person",
-      "name": "Ronnie Utter",
-      "sameAs": "https://www.linkedin.com/in/fme-dev/"
-    }
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://geox.dev/#person",
+        "name": "Ronnie Utter",
+        "jobTitle": "Founder, Senior GIS & FME Specialist, Technical Lead",
+        "url": "https://geox.dev/#about",
+        "sameAs": [
+          "https://www.linkedin.com/in/fme-dev/"
+        ],
+        "hasCredential": [
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "FME Certified Professional",
+            "credentialCategory": "certification",
+            "recognizedBy": { "@type": "Organization", "name": "Safe Software" }
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "FME Flow Certified Professional",
+            "credentialCategory": "certification",
+            "recognizedBy": { "@type": "Organization", "name": "Safe Software" }
+          },
+          {
+            "@type": "EducationalOccupationalCredential",
+            "name": "FME Certified Trainer",
+            "credentialCategory": "certification",
+            "recognizedBy": { "@type": "Organization", "name": "Safe Software" }
+          }
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://geox.dev/#organization",
+        "name": "GeoX",
+        "legalName": "GeoX Sweden AB",
+        "identifier": "559613-7322",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Villavägen 54",
+          "postalCode": "747 30",
+          "addressLocality": "Alunda",
+          "addressCountry": "SE"
+        },
+        "url": "https://geox.dev/",
+        "email": "support@geox.dev",
+        "founder": { "@id": "https://geox.dev/#person" },
+        "description": "Independent Swedish specialist consultancy (GeoX Sweden AB) in GIS, FME data integration, spatial ETL and geospatial software development.",
+        "areaServed": ["SE", "EU"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://geox.dev/#website",
+        "url": "https://geox.dev/",
+        "name": "GeoX",
+        "publisher": { "@id": "https://geox.dev/#organization" },
+        "creator": { "@id": "https://geox.dev/#person" },
+        "inLanguage": ["en", "sv"]
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://geox.dev/#webpage",
+        "url": "https://geox.dev/",
+        "name": "GeoX | GIS, FME & Data Integration",
+        "isPartOf": { "@id": "https://geox.dev/#website" },
+        "about": { "@id": "https://geox.dev/#organization" },
+        "mainEntity": { "@id": "https://geox.dev/#service" },
+        "inLanguage": "en"
+      },
+      {
+        "@type": "Service",
+        "@id": "https://geox.dev/#service",
+        "name": "GIS, FME & Data Integration Consulting",
+        "provider": { "@id": "https://geox.dev/#organization" },
+        "serviceType": [
+          "FME Consulting",
+          "FME Flow Automation",
+          "Spatial ETL & Data Integration",
+          "GIS Consulting & Geospatial Engineering",
+          "Geospatial Software Development"
+        ],
+        "areaServed": ["SE", "EU"],
+        "description": "Specialist consulting, subcontracting, spatial architecture and software development with FME Form, FME Flow, ArcGIS Enterprise, QGIS, PostGIS, SQL Server, Oracle and Python."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://restidsanalys.se/#software",
+        "name": "Restidsanalys",
+        "url": "https://restidsanalys.se/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "creator": { "@id": "https://geox.dev/#person" },
+        "description": "Independently developed geospatial decision support software by Ronnie Utter for multimodal travel-time isochrones, accessibility and network analysis."
+      }
+    ]
   }
   </script>
 </head>
@@ -60,9 +151,8 @@
       </a>
 
       <nav class="site-nav" id="site-nav" aria-label="Main Navigation">
-        <a href="#rasterlab" class="nav-link">Raster Lab</a>
-        <a href="#applications" class="nav-link">Applications</a>
-        <a href="#capabilities" class="nav-link">Capabilities</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#products" class="nav-link">Products</a>
         <a href="#about" class="nav-link">About</a>
         <a href="#contact" class="nav-link">Contact</a>
       </nav>
@@ -73,7 +163,7 @@
           <span class="lang-sep">/</span>
           <a href="sv.html" class="lang-link">SV</a>
         </div>
-        <a href="mailto:support@geox.dev" class="btn btn-header">Contact</a>
+        <a href="mailto:support@geox.dev" class="btn btn-header" data-company-email-link>Contact</a>
         <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation" aria-expanded="false">
           <span class="toggle-bar"></span>
           <span class="toggle-bar"></span>
@@ -86,7 +176,7 @@
     <!-- Cinematic Hero -->
     <section class="hero-section">
       <div class="hero-media" aria-hidden="true">
-        <video class="hero-video" autoplay muted loop playsinline poster="assets/video/hero-poster.jpg">
+        <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/video/hero-poster.jpg">
           <source src="assets/video/hero-mobile.mp4" type="video/mp4" media="(max-width: 768px)">
           <source src="assets/video/hero-1080p.mp4" type="video/mp4">
         </video>
@@ -95,12 +185,16 @@
 
       <div class="container hero-container">
         <div class="hero-content">
-          <span class="hero-brand-eyebrow">GeoX Ecosystem</span>
-          <h1 class="hero-title">Where location meets data.</h1>
-          <p class="hero-lead">Geospatial engineering, planetary raster laboratories and public digital applications.</p>
+          <span class="hero-brand-eyebrow">GEOX SWEDEN AB</span>
+          <h1 class="hero-title">Geo<span class="brand-accent">X</span></h1>
+          <p class="hero-lead">
+            <strong style="color: #FFFFFF; font-weight: 600;">Where location meets data.</strong><br>
+            GIS, FME, data integration and software development.
+          </p>
+          <p class="hero-founder">Ronnie Utter — Founder, Senior GIS &amp; FME Specialist, Technical Lead</p>
           <div class="hero-cta-row">
-            <a href="#rasterlab" class="btn btn-primary">Explore Raster Lab</a>
-            <a href="#applications" class="btn btn-ghost">Applications Suite</a>
+            <a href="#services" class="btn btn-primary">Explore Services</a>
+            <a href="#products" class="btn btn-ghost">Explore Products</a>
           </div>
         </div>
       </div>
@@ -109,50 +203,110 @@
     </section>
 
     <!-- =======================================================================
-         1. RASTER LAB (Planetary & Earth Observation)
+         1. SERVICES & EXPERTISE
          ======================================================================= -->
-    <section class="section" id="rasterlab">
+    <section class="section capabilities-section" id="services">
       <div class="container">
         <div class="section-head">
-          <span class="section-category-eyebrow rasterlab">GeoX Raster Lab</span>
-          <h2 class="section-title">Planetary & Earth Observation Labs</h2>
-          <p class="section-sub">High-resolution elevation models, multispectral remote sensing pipelines, and 3D planetary terrain exploration.</p>
+          <span class="section-category-eyebrow applications">Services &amp; Expertise</span>
+          <h2 class="section-title">Consulting, Integration &amp; Engineering</h2>
+          <p class="section-sub">
+            Founder-led GIS and FME specialist consultancy serving Swedish and international organizations across commercial enterprise platforms and open-source geospatial engineering stacks.
+          </p>
+          <p class="section-engagement-note">
+            Available for specialist consulting, subcontracting, project-based development, technical advisory and FME training.
+          </p>
+        </div>
+
+        <div class="cert-strip" aria-label="Safe Software FME Certifications">
+          <span class="cert-strip-label">Safe Software Certifications:</span>
+          <div class="cert-items">
+            <span class="cert-item">FME Certified Professional</span>
+            <span class="cert-item">FME Flow Certified Professional</span>
+            <span class="cert-item">FME Certified Trainer</span>
+          </div>
+        </div>
+
+        <div class="capabilities-grid capabilities-grid-3">
+          <div class="capability-item">
+            <h3 class="capability-title">FME &amp; Data Integration</h3>
+            <p class="capability-desc">Enterprise data integration, automated ETL workflows, schema validation and system pipelines with FME Form and FME Flow, backed by certified FME expertise and training.</p>
+            <div class="capability-stack">FME Form · FME Flow · ETL · Automation · Training</div>
+          </div>
+
+          <div class="capability-item">
+            <h3 class="capability-title">GIS &amp; Geospatial Engineering</h3>
+            <p class="capability-desc">Production spatial systems spanning commercial platforms and open-source stacks, covering geodata modeling, coordinate transformations and enterprise GIS infrastructure.</p>
+            <div class="capability-stack">ArcGIS Enterprise · QGIS · Spatial Data</div>
+          </div>
+
+          <div class="capability-item">
+            <h3 class="capability-title">System Architecture &amp; Databases</h3>
+            <p class="capability-desc">Scalable spatial database architecture, backend integration design and reliable data pipelines across relational databases and enterprise services.</p>
+            <div class="capability-stack">PostGIS · SQL Server · Oracle · Integration</div>
+          </div>
+
+          <div class="capability-item">
+            <h3 class="capability-title">Software Development</h3>
+            <p class="capability-desc">Custom application development, geospatial REST APIs, automated data processing services and interactive web interfaces built for operational reliability.</p>
+            <div class="capability-stack">Python · JavaScript · APIs · Web Applications</div>
+          </div>
+
+          <div class="capability-item">
+            <h3 class="capability-title">Spatial Analysis &amp; Modelling</h3>
+            <p class="capability-desc">Multimodal travel-time reachability, network routing, disruption impact scenarios, elevation models and raster processing for planning decisions.</p>
+            <div class="capability-stack">Network Analysis · Accessibility · Raster &amp; Terrain</div>
+          </div>
+
+          <div class="capability-item">
+            <h3 class="capability-title">Technical Leadership &amp; Advisory</h3>
+            <p class="capability-desc">Technical lead support, solution design, architecture reviews and hands-on consulting helping engineering teams deliver complex geospatial systems.</p>
+            <div class="capability-stack">Tech Lead · Solution Design · Consulting &amp; Training</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         2. PRODUCTS (Restidsanalys)
+         ======================================================================= -->
+    <section class="section" id="products" style="border-top: 1px solid rgba(255, 255, 255, 0.05);">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-category-eyebrow applications">Products</span>
+          <h2 class="section-title">Independently Developed Software</h2>
+          <p class="section-sub">Geospatial analytical product developed independently alongside client consulting work.</p>
         </div>
 
         <div class="product-showcase-stack">
-
-          <!-- 1. Mars Explorer -->
-          <article class="product-card" id="mars-explorer" style="--product-accent: #F97316; --product-glow: rgba(249, 115, 22, 0.25);">
+          <article class="product-card card-reverse" id="restidsanalys" style="--product-accent: #0284C7; --product-glow: rgba(2, 132, 199, 0.25);">
             <div class="product-grid">
               <div class="product-info-col">
                 <div class="product-meta-row">
-                  <span class="status-badge staging"><span class="pulse-dot"></span> Live on Cloudflare Pages</span>
-                  <span class="product-category">Planetary Altimetry & 3D WebGL</span>
+                  <span class="status-badge pilot">Pilot / Proof of Concept</span>
+                  <span class="product-category">Decision Support • Accessibility • GIS</span>
                 </div>
-                <h3 class="product-name">GeoX Mars Explorer</h3>
+                <h3 class="product-name">Restidsanalys</h3>
                 <p class="product-punchline">
-                  Planetary terrain & geospatial analysis laboratory for Mars. <span style="color: #fb923c; font-weight: 500;">— Not fully mobile adapted yet (work in progress)</span>
+                  Geospatial analytics for accessibility, mobility and infrastructure planning.
                 </p>
                 <p class="product-description">
-                  Interactive 3D WebGL engine combining NASA MOLA global elevation data (16 ppd), USGS/CTX imagery, and high-resolution HiRISE/CTX terrain packages. Features mission traverse data for Perseverance and Curiosity, cross-sectional transects, and paleocean flooding simulations.
+                  Independently developed by Ronnie Utter, <a href="https://restidsanalys.se/" target="_blank" rel="noopener noreferrer" style="color:#FFFFFF;text-decoration:underline;text-underline-offset:3px;">Restidsanalys</a> provides spatial decision support using multimodal travel-time isochrones and network analysis across transit, cycling, walking and driving.
                 </p>
                 <div class="product-tags">
-                  <span class="tag-item">3D WebGL Terrain</span>
-                  <span class="tag-item">NASA MOLA 16 PPD</span>
-                  <span class="tag-item">CTX 5m & HiRISE DTM</span>
-                  <span class="tag-item">Rover Traverses</span>
-                  <span class="tag-item">Topographic Transects</span>
-                  <span class="tag-item">Cloudflare Pages</span>
+                  <span class="tag-item">Isochrones &amp; Reach</span>
+                  <span class="tag-item">Network Analysis</span>
+                  <span class="tag-item">Disruption Scenarios</span>
+                  <span class="tag-item">Spatial Decision Support</span>
                 </div>
                 <div class="product-cta-wrap">
-                  <a href="https://mars.geox.dev" target="_blank" rel="noopener noreferrer" class="btn-product-link">
-                    <span>Launch Mars Explorer</span>
+                  <a href="https://restidsanalys.se/" target="_blank" rel="noopener noreferrer" class="btn-product-link">
+                    <span>Visit Platform</span>
                     <span class="arrow-glyph" aria-hidden="true">→</span>
                   </a>
-                  <a href="mars.html" class="btn-product-sub">
-                    <span>Project overview</span>
+                  <a href="mailto:support@geox.dev?subject=Demo%20Request%20-%20Restidsanalys" class="btn-product-sub" data-company-email-link data-email-subject="Demo Request - Restidsanalys">
+                    <span>Request a Demo</span>
                   </a>
-
                 </div>
               </div>
 
@@ -165,465 +319,73 @@
                       <span class="ctrl-dot green"></span>
                     </div>
                     <div class="browser-address">
-                      <span>mars.geox.dev</span>
-                    </div>
-                    <div class="view-switcher-group" data-view-switcher data-target-img="mars-showcase-img" data-target-caption="mars-showcase-caption" style="gap: 4px;">
-                      <button type="button" class="view-tab-btn active" style="padding: 2px 8px; font-size: 11px;"
-                        data-src="assets/mars-explorer-preview.png"
-                        data-alt="Mars Explorer Jezero 3D Terrain"
-                        data-caption="3D Local Terrain — Jezero Crater with Perseverance route corridor.">
-                        3D
-                      </button>
-                      <button type="button" class="view-tab-btn" style="padding: 2px 8px; font-size: 11px;"
-                        data-src="assets/mars-transect-preview.png"
-                        data-alt="Mars Explorer Transect Profile"
-                        data-caption="Topographic Transect — Valles Marineris canyon profile.">
-                        Profile
-                      </button>
-                      <button type="button" class="view-tab-btn" style="padding: 2px 8px; font-size: 11px;"
-                        data-src="assets/mars-ocean-preview.png"
-                        data-alt="Mars Explorer Ocean Flooding"
-                        data-caption="Planetary Ocean Flooding — Northern lowlands simulation.">
-                        Ocean
-                      </button>
+                      <span>restidsanalys.se</span>
                     </div>
                   </div>
                   <div class="browser-content">
-                    <a href="https://mars.geox.dev" target="_blank" rel="noopener noreferrer" aria-label="Launch GeoX Mars Explorer">
-                      <img id="mars-showcase-img" src="assets/mars-explorer-preview.png" alt="GeoX Mars Explorer 3D Terrain" loading="lazy">
+                    <a href="https://restidsanalys.se/" target="_blank" rel="noopener noreferrer" tabindex="-1">
+                      <picture>
+                        <source srcset="assets/restidsanalys-preview.webp" type="image/webp">
+                        <img src="assets/restidsanalys-preview.png" alt="Restidsanalys multimodal travel-time isochrone and accessibility analysis developed by Ronnie Utter" width="2558" height="1318" loading="lazy" decoding="async">
+                      </picture>
                     </a>
                   </div>
                 </div>
               </div>
             </div>
           </article>
-
-          <!-- 2. PalaeoCoast (SeaLevelRize) -->
-          <article class="product-card card-reverse" id="palaeocoast" style="--product-accent: #06B6D4; --product-glow: rgba(6, 182, 212, 0.25);">
-            <div class="product-grid">
-              <div class="product-info-col">
-                <div class="product-meta-row">
-                  <span class="status-badge lab">Lab / Research</span>
-                  <span class="product-category">Paleogeography & Isostasy</span>
-                </div>
-                <h3 class="product-name">PalaeoCoast</h3>
-                <p class="product-punchline">
-                  Postglacial land uplift and shoreline displacement modeling.
-                </p>
-                <p class="product-description">
-                  Reconstructing millennia of coastal evolution across the Baltic Sea and Fennoscandia through integration of sedimentological data, digital elevation models, and glacial isostatic adjustment.
-                </p>
-                <div class="product-tags">
-                  <span class="tag-item">Postglacial Land Uplift</span>
-                  <span class="tag-item">Baltic Sea Evolution</span>
-                  <span class="tag-item">Paleo Shorelines</span>
-                  <span class="tag-item">DEM Reconstructions</span>
-                  <span class="tag-item">Quaternary Geology</span>
-                </div>
-                <div class="product-cta-wrap">
-                  <a href="sealevel.html" class="btn-product-link">
-                    <span>Explore PalaeoCoast</span>
-                    <span class="arrow-glyph" aria-hidden="true">→</span>
-                  </a>
-                </div>
-              </div>
-
-              <div class="product-visual-col">
-                <div class="browser-frame">
-                  <div class="browser-bar">
-                    <div class="window-controls">
-                      <span class="ctrl-dot"></span>
-                      <span class="ctrl-dot"></span>
-                      <span class="ctrl-dot"></span>
-                    </div>
-                    <div class="browser-address">
-                      <span>palaeocoast.se</span>
-                    </div>
-                  </div>
-                  <div class="browser-content">
-                    <a href="sealevel.html" tabindex="-1">
-                      <img src="assets/paleocoast-preview.png" alt="PalaeoCoast postglacial shoreline displacement" loading="lazy">
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- 3. Sentinel Lab -->
-          <article class="product-card" id="sentinel-lab" style="--product-accent: #10B981; --product-glow: rgba(16, 185, 129, 0.25);">
-            <div class="product-grid">
-              <div class="product-info-col">
-                <div class="product-meta-row">
-                  <span class="status-badge lab">Lab / Pipeline</span>
-                  <span class="product-category">Satellite Remote Sensing</span>
-                </div>
-                <h3 class="product-name">Sentinel Lab</h3>
-                <p class="product-punchline">
-                  High-throughput Copernicus Sentinel-2 MSI Level-2A processing.
-                </p>
-                <p class="product-description">
-                  Automated extraction of 10-meter Bottom-of-Atmosphere (BOA) reflectance, Normalized Difference Vegetation Index (NDVI), burn severity (dNBR), and water indices directly from European Copernicus satellite acquisitions.
-                </p>
-                <div class="product-tags">
-                  <span class="tag-item">Copernicus Sentinel-2</span>
-                  <span class="tag-item">10m BOA Multispectral</span>
-                  <span class="tag-item">NDVI Vegetation Health</span>
-                  <span class="tag-item">dNBR Fire Severity</span>
-                  <span class="tag-item">Automated Raster ETL</span>
-                </div>
-                <div class="product-cta-wrap">
-                  <a href="sentinel.html" class="btn-product-link">
-                    <span>Explore Sentinel Lab</span>
-                    <span class="arrow-glyph" aria-hidden="true">→</span>
-                  </a>
-                </div>
-              </div>
-
-              <div class="product-visual-col">
-                <div class="browser-frame">
-                  <div class="browser-bar">
-                    <div class="window-controls">
-                      <span class="ctrl-dot"></span>
-                      <span class="ctrl-dot"></span>
-                      <span class="ctrl-dot"></span>
-                    </div>
-                    <div class="browser-address">
-                      <span>sentinel.geox.dev</span>
-                    </div>
-                  </div>
-                  <div class="browser-content">
-                    <a href="sentinel.html" tabindex="-1">
-                      <img src="assets/sentinel-preview.png" alt="Sentinel Lab multispectral analysis" loading="lazy">
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
         </div>
       </div>
     </section>
 
     <!-- =======================================================================
-         2. APPLICATIONS & PUBLIC DATA SUITE (Det andra sen)
+         4. ABOUT GEOX & FOUNDER
          ======================================================================= -->
-    <section class="section" id="applications" style="border-top: 1px solid rgba(255, 255, 255, 0.05);">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-category-eyebrow applications">GeoX Applications</span>
-          <h2 class="section-title">Applications & Decision Support</h2>
-          <p class="section-sub">Production platforms, public data portals, accessibility modeling, and developer tooling.</p>
-        </div>
-
-        <div class="product-showcase-stack">
-
-          <!-- 4. Restidsanalys -->
-          <article class="product-card card-reverse" id="restidsanalys" style="--product-accent: #0284C7; --product-glow: rgba(2, 132, 199, 0.25);">
-            <div class="product-grid">
-              <div class="product-info-col">
-                <div class="product-meta-row">
-                  <span class="status-badge pilot">Pilot</span>
-                  <span class="product-category">Decision Support • Accessibility • GIS</span>
-                </div>
-                <h3 class="product-name">Restidsanalys</h3>
-                <p class="product-punchline">
-                  Analyze accessibility in travel time — not just distance.
-                </p>
-                <p class="product-description">
-                  Restidsanalys models multimodal travel-time isochrones and service catchment areas for public transit, cycling, walking, and driving — helping municipalities analyze healthcare and school accessibility.
-                </p>
-                <div class="product-tags">
-                  <span class="tag-item">Isochrones & Reach</span>
-                  <span class="tag-item">Multimodal Routing</span>
-                  <span class="tag-item">Disruption Scenarios</span>
-                  <span class="tag-item">Decision Support</span>
-                </div>
-                <div class="product-cta-wrap">
-                  <a href="https://restidsanalys.se" target="_blank" rel="noopener noreferrer" class="btn-product-link">
-                    <span>Explore restidsanalys.se</span>
-                    <span class="arrow-glyph" aria-hidden="true">→</span>
-                  </a>
-                </div>
-              </div>
-
-              <div class="product-visual-col">
-                <div class="browser-frame">
-                  <div class="browser-bar">
-                    <div class="window-controls">
-                      <span class="ctrl-dot"></span>
-                      <span class="ctrl-dot"></span>
-                      <span class="ctrl-dot"></span>
-                    </div>
-                    <div class="browser-address">
-                      <span>restidsanalys.se</span>
-                    </div>
-                  </div>
-                  <div class="browser-content">
-                    <a href="https://restidsanalys.se" target="_blank" rel="noopener noreferrer" tabindex="-1">
-                      <img src="assets/restidsanalys-preview.png" alt="Restidsanalys multimodal accessibility analysis" loading="lazy">
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- 5. Valatlas -->
-          <article class="product-card" id="valatlas" style="--product-accent: #6366F1; --product-glow: rgba(99, 102, 241, 0.25);">
-            <div class="product-grid">
-              <div class="product-info-col">
-                <div class="product-meta-row">
-                  <span class="status-badge live">Live / Public</span>
-                  <span class="product-category">Public Data • Election Analytics • Maps</span>
-                </div>
-                <h3 class="product-name">Valatlas</h3>
-                <p class="product-punchline">
-                  Explore Swedish election data from nationwide results to voting districts.
-                </p>
-                <p class="product-description">
-                  Combines official election results, party positions, municipal budgets, and demographic data to make Swedish political geography accessible and transparent.
-                </p>
-                <div class="product-tags">
-                  <span class="tag-item">Official Election Data</span>
-                  <span class="tag-item">Voting Districts</span>
-                  <span class="tag-item">Municipal Comparisons</span>
-                  <span class="tag-item">Interactive Cartography</span>
-                </div>
-                <div class="product-cta-wrap">
-                  <a href="https://www.valatlas.se" target="_blank" rel="noopener noreferrer" class="btn-product-link">
-                    <span>Explore valatlas.se</span>
-                    <span class="arrow-glyph" aria-hidden="true">→</span>
-                  </a>
-                </div>
-              </div>
-
-              <div class="product-visual-col">
-                <div class="browser-frame">
-                  <div class="browser-bar">
-                    <div class="window-controls">
-                      <span class="ctrl-dot"></span>
-                      <span class="ctrl-dot"></span>
-                      <span class="ctrl-dot"></span>
-                    </div>
-                    <div class="browser-address">
-                      <span>valatlas.se</span>
-                    </div>
-                  </div>
-                  <div class="browser-content">
-                    <a href="https://www.valatlas.se" target="_blank" rel="noopener noreferrer" tabindex="-1">
-                      <img src="assets/valatlas-preview.png" alt="Valatlas election analytics" loading="lazy">
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- 6. Områdesatlas -->
-          <article class="product-card card-reverse" id="omradesatlas" style="--product-accent: #38BDF8; --product-glow: rgba(56, 189, 248, 0.25);">
-            <div class="product-grid">
-              <div class="product-info-col">
-                <div class="product-meta-row">
-                  <span class="status-badge live">Live</span>
-                  <span class="product-category">Demographics • Socioeconomics • Regional Data</span>
-                </div>
-                <h3 class="product-name">Områdesatlas</h3>
-                <p class="product-punchline">
-                  Explore Swedish society, economy, and geographic patterns through data.
-                </p>
-                <p class="product-description">
-                  An interactive regional atlas comparing demographic structure, employment, income levels, and socioeconomic indicators across municipalities and local districts.
-                </p>
-                <div class="product-tags">
-                  <span class="tag-item">Demographic Structure</span>
-                  <span class="tag-item">Socioeconomics</span>
-                  <span class="tag-item">Regional Indices</span>
-                  <span class="tag-item">Public Statistics</span>
-                </div>
-                <div class="product-cta-wrap">
-                  <a href="https://omradesatlas.se" target="_blank" rel="noopener noreferrer" class="btn-product-link">
-                    <span>Explore omradesatlas.se</span>
-                    <span class="arrow-glyph" aria-hidden="true">→</span>
-                  </a>
-                </div>
-              </div>
-
-              <div class="product-visual-col">
-                <div class="browser-frame">
-                  <div class="browser-bar">
-                    <div class="window-controls">
-                      <span class="ctrl-dot"></span>
-                      <span class="ctrl-dot"></span>
-                      <span class="ctrl-dot"></span>
-                    </div>
-                    <div class="browser-address">
-                      <span>omradesatlas.se</span>
-                    </div>
-                  </div>
-                  <div class="browser-content">
-                    <a href="https://omradesatlas.se" target="_blank" rel="noopener noreferrer" tabindex="-1">
-                      <img src="assets/omradesatlas-preview.png" alt="Områdesatlas socioeconomic patterns" loading="lazy">
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- 7. UtterIDE -->
-          <article class="product-card" id="utteride" style="--product-accent: #10B981; --product-glow: rgba(16, 185, 129, 0.25);">
-            <div class="product-grid">
-              <div class="product-info-col">
-                <div class="product-meta-row">
-                  <span class="status-badge dev">In Development</span>
-                  <span class="product-category">Developer Tools • AI Agent • Coding</span>
-                </div>
-                <h3 class="product-name">UtterIDE</h3>
-                <p class="product-punchline">
-                  Review-first AI coding agent with the developer in full control.
-                </p>
-                <p class="product-description">
-                  An experimental developer environment exploring review-first workflows, bring-your-own-key (BYOK) architecture, multi-model orchestrations, and granular inspection of automated codebase changes.
-                </p>
-                <div class="product-tags">
-                  <span class="tag-item">Review-First</span>
-                  <span class="tag-item">BYOK</span>
-                  <span class="tag-item">Multi-Model</span>
-                  <span class="tag-item">Local Control</span>
-                </div>
-                <div class="product-cta-wrap">
-                  <a href="https://utteride.se" target="_blank" rel="noopener noreferrer" class="btn-product-link">
-                    <span>Explore utteride.se</span>
-                    <span class="arrow-glyph" aria-hidden="true">→</span>
-                  </a>
-                </div>
-              </div>
-
-              <div class="product-visual-col">
-                <div class="browser-frame">
-                  <div class="browser-bar">
-                    <div class="window-controls">
-                      <span class="ctrl-dot"></span>
-                      <span class="ctrl-dot"></span>
-                      <span class="ctrl-dot"></span>
-                    </div>
-                    <div class="browser-address">
-                      <span>utteride.se</span>
-                    </div>
-                  </div>
-                  <div class="browser-content">
-                    <a href="https://utteride.se" target="_blank" rel="noopener noreferrer" tabindex="-1">
-                      <img src="assets/utteride-preview.jpg" alt="UtterIDE developer coding interface" loading="lazy">
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- 8. KrisGIS -->
-          <article class="product-card card-reverse" id="krisgis" style="--product-accent: #38BDF8; --product-glow: rgba(56, 189, 248, 0.25);">
-            <div class="product-grid">
-              <div class="product-info-col">
-                <div class="product-meta-row">
-                  <span class="status-badge live">Live</span>
-                  <span class="product-category">Preparedness • Situation Map • Geodata</span>
-                </div>
-                <h3 class="product-name">KrisGIS</h3>
-                <p class="product-punchline">
-                  Unified geographical situational awareness for crises and disruptions.
-                </p>
-                <p class="product-description">
-                  Aggregates verified public sources and open government geodata into a unified map interface, providing spatial overviews of disruptions, weather alerts, and civil infrastructure.
-                </p>
-                <div class="product-tags">
-                  <span class="tag-item">Situation Map</span>
-                  <span class="tag-item">Open Government Feeds</span>
-                  <span class="tag-item">Public Infrastructure</span>
-                  <span class="tag-item">Independent GIS</span>
-                </div>
-                <div class="product-cta-wrap">
-                  <a href="https://krisgis.se" target="_blank" rel="noopener noreferrer" class="btn-product-link">
-                    <span>Explore krisgis.se</span>
-                    <span class="arrow-glyph" aria-hidden="true">→</span>
-                  </a>
-                </div>
-              </div>
-
-              <div class="product-visual-col">
-                <div class="browser-frame">
-                  <div class="browser-bar">
-                    <div class="window-controls">
-                      <span class="ctrl-dot"></span>
-                      <span class="ctrl-dot"></span>
-                      <span class="ctrl-dot"></span>
-                    </div>
-                    <div class="browser-address">
-                      <span>krisgis.se</span>
-                    </div>
-                  </div>
-                  <div class="browser-content">
-                    <a href="https://krisgis.se" target="_blank" rel="noopener noreferrer" tabindex="-1">
-                      <img src="assets/krisgis-preview.png" alt="KrisGIS situation map" loading="lazy">
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- Capabilities -->
-    <section class="section capabilities-section" id="capabilities">
-      <div class="container">
-        <div class="section-head">
-          <h2 class="section-title">Capabilities & Engineering Delivery</h2>
-          <p class="section-sub">Production-grade geospatial engineering — from raw raster and vector pipelines to high-performance analytical web applications.</p>
-        </div>
-
-        <div class="capabilities-grid">
-          <div class="capability-item">
-            <h3 class="capability-title">Spatial ETL & Automated Data Pipelines</h3>
-            <p class="capability-desc">Design and implementation of reproducible spatial processing pipelines that ingest, normalize, and validate large-scale geodata from authoritative providers into clean, analysis-ready formats.</p>
-            <div class="capability-stack">FME · GDAL · Python · Schema Normalization · Vector Tiling · Open Data APIs</div>
-          </div>
-          <div class="capability-item">
-            <h3 class="capability-title">Interactive Web Mapping & Decision Support</h3>
-            <p class="capability-desc">Turnkey spatial interfaces, regional dashboards, and decision support platforms that translate multi-layered municipal, demographic, and election datasets into intuitive cartographic tooling.</p>
-            <div class="capability-stack">MapLibre GL · Vector Tiles · Scalable GeoJSON · REST APIs · Modern Vanilla UI</div>
-          </div>
-          <div class="capability-item">
-            <h3 class="capability-title">3D WebGL & High-Performance Terrain</h3>
-            <p class="capability-desc">Client-side GPU visualization of planetary and terrestrial digital elevation models (DEM/DTM), dynamic hypsometric styling, cross-sectional transects, and sub-meter orbital mosaics with zero server GPU overhead.</p>
-            <div class="capability-stack">Three.js · Custom Shaders · Client-Side LOD · DTM Hypsometry · Planetary Baselines</div>
-          </div>
-          <div class="capability-item">
-            <h3 class="capability-title">Satellite Remote Sensing & Spatial Analysis</h3>
-            <p class="capability-desc">Automated multispectral processing of Copernicus Sentinel-2 Level-2A imagery (NDVI, dNBR, BOA reflectance) paired with multimodal travel-time isochrones, network reachability, and disruption modeling.</p>
-            <div class="capability-stack">Copernicus Sentinel-2 · Raster Math · Multimodal Isochrones · Network Analysis</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- About -->
     <section class="section about-section" id="about">
       <div class="container">
         <div class="about-card">
-          <h2 class="section-title">About GeoX</h2>
+          <span class="section-category-eyebrow applications">Company &amp; Founder</span>
+          <h2 class="section-title" data-company-field="brandName">GeoX</h2>
           <p class="about-lead">
-            GeoX is an independent development identity exploring the intersection of planetary altimetry, remote sensing, geospatial engineering, and digital products.
+            Independent Swedish technology consultancy operated by GeoX Sweden AB, specializing in geospatial engineering, data integration and software development. Client consulting services and independently developed software are presented clearly as separate tracks.
           </p>
-          <div class="about-author-wrap">
-            <span class="about-author">Created by <a href="https://www.linkedin.com/in/fme-dev/" target="_blank" rel="noopener noreferrer" class="author-link">Ronnie Utter</a></span>
-            <a href="https://www.linkedin.com/in/fme-dev/" target="_blank" rel="noopener noreferrer" class="linkedin-btn" aria-label="Ronnie Utter on LinkedIn">
-              <span>Connect on LinkedIn</span>
-              <span class="arrow-glyph" aria-hidden="true">→</span>
+
+          <div class="founder-card">
+            <div class="founder-monogram" aria-hidden="true">RU</div>
+            <div>
+              <h3 class="founder-name">Ronnie Utter – Founder &amp; Senior Specialist</h3>
+              <p class="founder-bio">
+                Senior GIS and FME specialist, technical lead and software developer with experience across Swedish public sector organizations, European institutions and transport infrastructure. Holds official Safe Software FME certifications (FME Certified Professional, FME Flow Certified Professional and FME Certified Trainer).
+              </p>
+              <div class="founder-meta">
+                <a href="https://www.linkedin.com/in/fme-dev/" target="_blank" rel="noopener noreferrer" class="linkedin-btn" data-company-linkedin aria-label="Ronnie Utter on LinkedIn">
+                  <span>Ronnie Utter on LinkedIn</span>
+                  <span class="arrow-glyph" aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         5. CONTACT
+         ======================================================================= -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <span class="section-category-eyebrow applications">Contact</span>
+          <h2 class="section-title">Inquiries &amp; Collaboration</h2>
+          <p class="section-sub" style="margin: 12px auto 0;">
+            Get in touch for specialist consulting, subcontracting, project-based development, advisory, FME training or product demonstrations.
+          </p>
+          <div class="contact-actions">
+            <a href="mailto:support@geox.dev" class="btn btn-primary" data-company-email-link>
+              <span data-company-field="email">support@geox.dev</span>
+            </a>
+            <a href="https://www.linkedin.com/in/fme-dev/" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" data-company-linkedin>
+              <span>LinkedIn Profile →</span>
             </a>
           </div>
         </div>
@@ -632,53 +394,58 @@
   </main>
 
   <!-- Footer -->
-  <footer class="site-footer" id="contact">
+  <footer class="site-footer">
     <div class="container footer-container">
       <div class="footer-top">
         <div class="footer-brand-wrap">
           <span class="footer-brand">Geo<span class="brand-accent">X</span></span>
           <p class="footer-tagline">Where location meets data.</p>
+          <div class="footer-legal-meta">
+            <div><strong data-company-field="companyName" style="color: #FFFFFF;">GeoX Sweden AB</strong></div>
+            <div>Org.nr: <span data-company-field="orgNumber">559613-7322</span> · <span data-company-field="country">Sweden</span></div>
+            <div data-company-field="address">Villavägen 54, 747 30 Alunda</div>
+          </div>
         </div>
 
         <div class="footer-links-wrap">
           <div class="footer-col">
-            <span class="footer-col-title">Raster Lab</span>
+            <span class="footer-col-title">Company</span>
             <ul class="footer-links">
-              <li><a href="mars.html">Mars Explorer</a></li>
-              <li><a href="sealevel.html">PalaeoCoast</a></li>
-              <li><a href="sentinel.html">Sentinel Lab</a></li>
+              <li><a href="#services">Services</a></li>
+              <li><a href="#products">Products</a></li>
+              <li><a href="#about">About GeoX</a></li>
+              <li><a href="#contact">Contact</a></li>
+              <li><a href="privacy.html">Privacy Policy</a></li>
             </ul>
           </div>
 
           <div class="footer-col">
-            <span class="footer-col-title">Applications</span>
+            <span class="footer-col-title">Products</span>
             <ul class="footer-links">
-              <li><a href="https://restidsanalys.se" target="_blank" rel="noopener noreferrer">Restidsanalys</a></li>
-              <li><a href="https://www.valatlas.se" target="_blank" rel="noopener noreferrer">Valatlas</a></li>
-              <li><a href="https://omradesatlas.se" target="_blank" rel="noopener noreferrer">Områdesatlas</a></li>
-              <li><a href="https://utteride.se" target="_blank" rel="noopener noreferrer">UtterIDE</a></li>
-              <li><a href="https://krisgis.se" target="_blank" rel="noopener noreferrer">KrisGIS</a></li>
+              <li><a href="https://restidsanalys.se/" target="_blank" rel="noopener noreferrer">Restidsanalys</a></li>
             </ul>
           </div>
 
           <div class="footer-col">
-            <span class="footer-col-title">Connect</span>
+            <span class="footer-col-title">Contact</span>
             <ul class="footer-links">
-              <li><a href="https://www.linkedin.com/in/fme-dev/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-              <li><a href="mailto:support@geox.dev">support@geox.dev</a></li>
-              <li><a href="https://geox.dev">geox.dev</a></li>
+              <li><a href="mailto:support@geox.dev" data-company-email-link data-company-field="email">support@geox.dev</a></li>
+              <li><a href="https://www.linkedin.com/in/fme-dev/" target="_blank" rel="noopener noreferrer" data-company-linkedin>LinkedIn</a></li>
+              <li><a href="https://geox.dev/">geox.dev</a></li>
             </ul>
           </div>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p class="footer-credit">Independent projects by <a href="https://www.linkedin.com/in/fme-dev/" target="_blank" rel="noopener noreferrer" class="credit-link">Ronnie Utter</a>.</p>
+        <p class="footer-credit">© <span data-company-field="copyrightYear">2026</span> <span data-company-field="companyName">GeoX Sweden AB</span> · Founded by <a href="https://www.linkedin.com/in/fme-dev/" target="_blank" rel="noopener noreferrer" class="credit-link" data-company-linkedin>Ronnie Utter</a>.</p>
+        <p class="footer-credit">Org.nr: <span data-company-field="orgNumber">559613-7322</span> · <span data-company-field="country">Sweden</span></p>
       </div>
     </div>
   </footer>
 
-  <script src="main.js"></script>
+  <script src="company-config.js?v=20261218-co"></script>
+  <script src="main.js?v=20261218-co"></script>
 </body>
 
 </html>

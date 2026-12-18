@@ -2,9 +2,53 @@
    GeoX — Design System & Stylesheet
    Where location meets data.
    Aesthetic: Premium Dark Cinematic, Technical GIS Engineering.
-   Inspired by Områdesatlas & Valatlas: Deep oceanic obsidian, glowing cyan data layers,
+   Inspired by Valatlas: Deep oceanic obsidian, glowing cyan data layers,
    wide immersive layouts that command modern screens.
    ========================================================================== */
+
+/* Locally hosted Inter font faces (zero external third-party font requests) */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('assets/fonts/inter-300.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('assets/fonts/inter-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('assets/fonts/inter-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('assets/fonts/inter-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('assets/fonts/inter-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('assets/fonts/inter-800.woff2') format('woff2');
+}
 
 :root {
   /* Core Dark Universe Palette */
@@ -332,7 +376,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: clamp(14px, 1.15vw, 16px);
   font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -357,6 +401,19 @@ button {
   line-height: 1.5;
   color: var(--text-secondary);
   margin-bottom: 34px;
+  max-width: 680px;
+}
+
+.hero-lead:has(+ .hero-founder) {
+  margin-bottom: 14px;
+}
+
+.hero-founder {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin-bottom: 44px;
   max-width: 680px;
 }
 
@@ -2766,4 +2823,279 @@ button {
   .preview-thumb img { height: 160px; }
   .formula-box { font-size: 11.5px; }
 }
+
+/* ==========================================================================
+   Company Website 1.0 Minimal Additions (Reuses Existing Tokens & Cards)
+   ========================================================================== */
+
+.capabilities-grid-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.capabilities-grid-3 .capability-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.capabilities-grid-3 .capability-desc {
+  margin-bottom: 20px;
+}
+
+.capabilities-grid-3 .capability-stack {
+  margin-top: auto;
+}
+
+@media (max-width: 860px) {
+  .site-nav.open {
+    background-color: #03070D;
+    z-index: 999;
+  }
+}
+
+@media (max-width: 1100px) {
+  .capabilities-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .capabilities-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.section-engagement-note {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.cert-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-bottom: 28px;
+  padding: 12px 18px;
+  background: rgba(8, 18, 30, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  border-radius: var(--radius-md);
+}
+
+.cert-strip-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.cert-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 13.5px;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.cert-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.cert-item::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent-cyan);
+  flex-shrink: 0;
+}
+
+.labs-group-header {
+  margin-top: 8px;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.labs-group-spacer {
+  margin-top: 56px;
+}
+
+.labs-group-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -0.015em;
+}
+
+.labs-group-sub {
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.founder-card {
+  margin-top: 28px;
+  padding: 28px;
+  background: linear-gradient(180deg, #08121E 0%, #050B13 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 24px;
+  align-items: start;
+  text-align: left;
+}
+
+.founder-monogram {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: var(--accent-cyan);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.founder-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 8px;
+}
+
+.founder-bio {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+}
+
+.founder-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+@media (max-width: 640px) {
+  .founder-card {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 22px 18px;
+  }
+}
+
+.contact-section {
+  background-color: var(--bg-void);
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.contact-card {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 36px 28px;
+  background: linear-gradient(180deg, #08121E 0%, #050B13 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.contact-actions {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.footer-legal-meta {
+  margin-top: 12px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.footer-pending-flag {
+  display: block;
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+/* ==========================================================================
+   Privacy Policy Page (Minimal Legal Document Layout)
+   ========================================================================== */
+
+.privacy-section {
+  padding: 136px 0 96px;
+}
+
+.privacy-card {
+  max-width: 860px;
+  margin: 0 auto;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
+  padding: clamp(28px, 4vw, 52px);
+}
+
+.privacy-meta {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 10px;
+  margin-bottom: 32px;
+}
+
+.privacy-block + .privacy-block {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.privacy-block h2 {
+  font-size: 19px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 10px;
+  letter-spacing: -0.015em;
+}
+
+.privacy-block p,
+.privacy-block li {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.privacy-block ul {
+  margin: 10px 0 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.privacy-block a {
+  color: var(--accent-cyan);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+
 

@@ -1,5 +1,5 @@
 /**
- * GeoX — Minimal Interaction Script
+ * GeoX (GeoX Sweden AB) — Minimal Interaction & Config Sync Script
  * Where location meets data.
  */
 
@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const video = document.querySelector('.hero-video');
   if (video) {
     video.play().catch(() => {
-      // Autoplay blocked (e.g. battery saver mode) — poster will seamlessly display
+      // Autoplay blocked (e.g. battery saver mode) — poster displays seamlessly
     });
   }
 
@@ -57,10 +57,15 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
         const src = btn.getAttribute('data-src');
+        const webp = btn.getAttribute('data-webp');
         const alt = btn.getAttribute('data-alt');
         const caption = btn.getAttribute('data-caption');
 
         if (targetImg && src) {
+          const sourceEl = targetImg.parentElement?.querySelector('source[type="image/webp"]');
+          if (sourceEl && webp) {
+            sourceEl.srcset = webp;
+          }
           targetImg.src = src;
           if (alt) targetImg.alt = alt;
         }
@@ -74,4 +79,42 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   });
+
+  // 5. Sync central company placeholders (pre-launch configurable via company-config.js)
+  const cfg = window.GEOX_COMPANY_CONFIG;
+  if (cfg) {
+    const lang = document.documentElement.lang === 'sv' ? 'sv' : 'en';
+    const fieldValues = {
+      companyName: cfg.companyName,
+      brandName: cfg.brandName,
+      orgNumber: cfg.orgNumber,
+      address: cfg.address,
+      country: lang === 'sv' ? cfg.countrySv : cfg.countryEn,
+      email: cfg.email,
+      founderName: cfg.founderName,
+      copyrightYear: cfg.copyrightYear,
+      pendingNotice: cfg.pendingVerification
+        ? (lang === 'sv' ? cfg.pendingNoticeSv : cfg.pendingNoticeEn)
+        : ''
+    };
+
+    document.querySelectorAll('[data-company-field]').forEach(el => {
+      const key = el.getAttribute('data-company-field');
+      if (Object.prototype.hasOwnProperty.call(fieldValues, key)) {
+        el.textContent = fieldValues[key];
+        if (key === 'pendingNotice' && !cfg.pendingVerification) {
+          el.style.display = 'none';
+        }
+      }
+    });
+
+    document.querySelectorAll('[data-company-email-link]').forEach(el => {
+      const subject = el.getAttribute('data-email-subject');
+      el.href = subject ? `mailto:${cfg.email}?subject=${encodeURIComponent(subject)}` : `mailto:${cfg.email}`;
+    });
+
+    document.querySelectorAll('[data-company-linkedin]').forEach(el => {
+      el.href = cfg.linkedinUrl;
+    });
+  }
 });

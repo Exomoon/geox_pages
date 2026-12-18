@@ -1,15 +1,3 @@
-<svg viewBox="0 0 310 80" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" class="geox-logo">
-  <!-- GeoX logo (Premium Dark/Light responsive) -->
-  <g transform="translate(0, -10)">
-    <!-- Geo Icon (Abstract Globe / Node) -->
-    <!-- Inherits color from parent, user requested greyish rather than pure black -->
-    <g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-      <circle cx="45" cy="50" r="35" />
-      <path d="M10 50 H80" />
-      <path d="M45 15 Q 25 50 45 85" />
-      <path d="M45 15 Q 65 50 45 85" />
-    </g>
-    <!-- "GeoX" text style -->
-    <text x="95" y="76" font-family="Inter, sans-serif" font-weight="900" font-size="76" letter-spacing="-2" fill="currentColor">Geo<tspan fill="#22C55E">X</tspan></text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <path fill="#38BDF8" d="M7.49 57 25.47 31.43 9.27 7H22.99L27.76 14.48Q29.3 16.93 30.29 19.01Q31.28 21.09 32.15 23.01Q33.02 21.09 34.03 19.01Q35.04 16.93 36.58 14.48L41.45 7H54.8L38.86 31.09L56.51 57H42.45L36.21 47.44Q34.53 44.85 33.69 43.21Q32.86 41.56 31.98 39.92Q31.11 41.53 30.26 43.19Q29.4 44.85 27.69 47.44L21.21 57Z"/>
 </svg>
