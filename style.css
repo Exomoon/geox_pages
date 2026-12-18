@@ -404,19 +404,6 @@ button {
   max-width: 680px;
 }
 
-.hero-lead:has(+ .hero-founder) {
-  margin-bottom: 14px;
-}
-
-.hero-founder {
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.5;
-  color: var(--text-secondary);
-  margin-bottom: 44px;
-  max-width: 680px;
-}
-
 .hero-cta-row {
   display: flex;
   align-items: center;
@@ -2975,7 +2962,15 @@ button {
   font-size: 17px;
   font-weight: 700;
   color: #FFFFFF;
-  margin-bottom: 8px;
+  margin-bottom: 4px;
+}
+
+.founder-role {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--accent-cyan);
+  letter-spacing: 0.01em;
+  margin-bottom: 10px;
 }
 
 .founder-bio {
