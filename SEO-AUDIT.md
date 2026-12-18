@@ -40,8 +40,8 @@
 ## 2. Implemented Improvements (Local Branch `feature/company-rebrand`)
 
 1. **Titles, Descriptions & Natural SEO Positioning:**
-   - Updated [`index.html`](index.html) title to **`GeoX | GIS, FME & Data Integration`** (`38` decoded chars) and meta description to **`Swedish specialist consultancy in GIS, FME, data integration and software development, founded by Ronnie Utter. Developer of Restidsanalys.`** (`139` chars).
-   - Updated [`sv.html`](sv.html) title to **`GeoX | GIS-konsult, FME & Dataintegration`** (`45` decoded chars) and meta description to **`Specialistkonsult inom GIS, FME, dataintegration och systemutveckling. Grundat av Ronnie Utter, utvecklare av Restidsanalys.`** (`124` chars).
+   - Updated [`index.html`](index.html) title to **`GeoX | GIS, FME, Spatial Analysis & Data Integration`** (`52` decoded chars) and meta description to **`Where location meets data. Specialist consultancy in GIS, FME, spatial analysis, data integration and software engineering – GeoX Sweden AB.`** (`143` chars).
+   - Updated [`sv.html`](sv.html) title to **`GeoX | GIS, FME, Geografisk Analys & Dataintegration`** (`52` decoded chars), Swedish slogan to **`Tekniken bakom kartan.`**, and meta description to **`Tekniken bakom kartan. Specialistkonsult inom GIS, FME, geografisk analys, dataintegration och systemutveckling – GeoX Sweden AB.`** (`130` chars).
    - Uses **`GeoX`** as the primary visual brand (logo remains `GeoX`) and **`GeoX Sweden AB`** (`559613-7322`) as the legal entity in About, Footer and JSON-LD, without displaying unverified VAT or F-tax claims.
    - Integrated priority English/Swedish terms naturally inside Services, Products and About without keyword stuffing, hidden text or bloating the visual hierarchy.
 2. **Structured Data Entity Graph (`@graph` JSON-LD):**
@@ -68,8 +68,8 @@
 
 | Check | Before SEO Pass (Baseline) | Final State (`feature/company-rebrand`) | Status |
 | :--- | :--- | :--- | :---: |
-| **Title / Description (EN)** | `69` chars / `194` chars | `38` decoded (`42` raw) / `139` chars | **PASS** |
-| **Title / Description (SV)** | `68` chars / `166` chars | `45` decoded (`49` raw) / `124` chars | **PASS** |
+| **Title / Description (EN)** | `69` chars / `194` chars | `52` decoded (`56` raw) / `143` chars | **PASS** |
+| **Title / Description (SV)** | `68` chars / `166` chars | `52` decoded (`56` raw) / `130` chars | **PASS** |
 | **`sitemap.xml` validation** | `8` URLs, no `hreflang` | Valid XML, `2` company URLs (`/` & `/sv.html`), accurate `lastmod`, `xhtml:link` hreflang, zero `priority`/`changefreq` | **PASS** |
 | **JSON-LD `@graph` parse** | Single `ProfessionalService` | Valid `Organization`, `Person`, `WebSite`, `WebPage`, `Service`, `SoftwareApplication` (`0` non-commercial association) | **PASS** |
 | **Broken local `src`/`href`/`og:image`** | `gis-etl-workflow.html`: `theme.js`, `og_image.png` | **`0`** across all `12` HTML files | **PASS** |
