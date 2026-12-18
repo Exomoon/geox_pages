@@ -2386,6 +2386,28 @@ button {
   gap: 2.75rem;
 }
 
+.labs-context-note {
+  margin-top: 28px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.labs-context-note a {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: rgba(56, 189, 248, 0.55);
+  text-underline-offset: 3px;
+  transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
+}
+
+.labs-context-note a:hover,
+.labs-context-note a:focus-visible {
+  color: var(--accent-cyan);
+  text-decoration-color: var(--accent-cyan);
+}
+
 .product-card {
   background: var(--bg-surface);
   border: 1px solid rgba(255, 255, 255, 0.08);
