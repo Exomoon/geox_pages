@@ -74,8 +74,9 @@
 
   /* Typography */
   --text-primary: #F8FAFC;
-  --text-secondary: #94A3B8;
-  --text-muted: #64748B;
+  --text-secondary: #B4C3D6;
+  --text-muted: #93A6BC;
+  --text-tag: #A5B6CA;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
@@ -754,14 +755,14 @@ button {
 }
 
 .project-tech-tags span {
-  font-size: 12px;
-  color: var(--text-muted);
+  font-size: 12.5px;
+  color: var(--text-tag);
   background: transparent;
   border: none;
   padding: 0;
   border-radius: 0;
   font-family: var(--font-sans);
-  font-weight: 450;
+  font-weight: 500;
   display: inline-flex;
   align-items: center;
   transition: color var(--transition-fast);
@@ -770,7 +771,7 @@ button {
 .project-tech-tags span:not(:last-child)::after {
   content: '·';
   margin-left: 12px;
-  color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.36);
   font-weight: 400;
 }
 
@@ -1125,9 +1126,9 @@ button {
 .capability-stack {
   margin-top: 20px;
   padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  font-size: 12px;
-  color: var(--text-muted);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12.5px;
+  color: var(--text-tag);
   font-family: var(--font-mono);
   letter-spacing: 0.01em;
 }
@@ -2390,8 +2391,8 @@ button {
 
 .product-category {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-muted);
+  font-size: 0.74rem;
+  color: var(--text-tag);
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
@@ -2428,13 +2429,13 @@ button {
 }
 
 .tag-item {
-  font-size: 0.78rem;
-  font-weight: 450;
+  font-size: 0.8rem;
+  font-weight: 500;
   padding: 0;
   border-radius: 0;
   background: transparent;
   border: none;
-  color: var(--text-muted);
+  color: var(--text-tag);
   display: inline-flex;
   align-items: center;
   letter-spacing: 0.01em;
@@ -2444,13 +2445,13 @@ button {
 .tag-item:not(:last-child)::after {
   content: '·';
   margin-left: 12px;
-  color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.36);
   font-weight: 400;
 }
 
 .product-card:hover .tag-item {
   border-color: transparent;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 
 .product-cta-wrap {
@@ -2487,7 +2488,7 @@ button {
 .btn-product-sub {
   background: transparent;
   color: var(--text-secondary);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   padding: 0.6rem 0.95rem;
   font-size: 0.82rem;
   font-weight: 500;
@@ -3090,6 +3091,60 @@ button {
   color: var(--accent-cyan);
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   GeoX Labs — Experimental Notice & Reduced Motion Accessibility
+   ========================================================================== */
+
+.labs-notice-card {
+  margin-top: 40px;
+  padding: 24px 28px;
+  background: linear-gradient(180deg, #08121E 0%, #050B13 100%);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.labs-notice-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+  margin-bottom: 8px;
+}
+
+.labs-notice-text {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+#palaeocoast .browser-content {
+  aspect-ratio: auto;
+}
+
+#palaeocoast .browser-content img {
+  height: auto;
+  object-fit: contain;
+}
+
+#palaeocoast .view-tab-btn.active {
+  color: #22d3ee;
+  background-color: rgba(6, 182, 212, 0.12);
+  border-color: rgba(6, 182, 212, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 

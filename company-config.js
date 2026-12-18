@@ -3,19 +3,15 @@
  *
  * Legal entity: GeoX Sweden AB (Org.nr: 559613-7322)
  * Brand name: GeoX
+ * Registered office: Östhammar, Sweden
  * Registration status: Company registration completed; VAT pending; F-tax not yet verified.
- * Registered office: Verify separately before public display.
  */
 window.GEOX_COMPANY_CONFIG = {
   companyName: "GeoX Sweden AB",
   brandName: "GeoX",
   orgNumber: "559613-7322",
-  address: "Villavägen 54, 747 30 Alunda",
-  streetAddress: "Villavägen 54",
-  postalCode: "747 30",
-  addressLocality: "Alunda",
-  registeredOfficeEn: "Pending confirmation",
-  registeredOfficeSv: "Inväntar bekräftelse",
+  registeredOfficeEn: "Registered office: Östhammar",
+  registeredOfficeSv: "Säte: Östhammar",
   registrationCompleted: true,
   vatRegistered: false,
   ftaxVerified: false,

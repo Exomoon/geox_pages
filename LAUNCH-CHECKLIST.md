@@ -1,28 +1,30 @@
 # Pre-Launch Checklist — GeoX (`geox.dev` / `GeoX Sweden AB`)
 
-**Branch:** `feature/company-rebrand` (local only)  
+**Branch:** `main` (local changes staged for review before push/deployment)  
 **Last updated:** 2026-12-18  
-**Legal Entity:** `GeoX Sweden AB` (Org.nr: `559613-7322`)  
+**Legal Entity:** `GeoX Sweden AB` (Org.nr: `559613-7322`, Registered office: `Östhammar, Sweden`)  
 **Brand Name:** `GeoX` (logo remains `GeoX`, without adding "Sweden")  
-**Status Summary:** Bolagsverket company registration is **Completed**. VAT registration is **Pending**, F-tax (*F-skatt*) is **Not yet verified**, and registered office (*säte*) is tracked separately for verification. Neither VAT nor F-tax claims are displayed on public pages.  
-**CRITICAL:** Do **not** merge to `main`, push to GitHub or publish while any **Mandatory Launch Blocker** in Sections 1–3 remains open.
+**Status Summary:** Bolagsverket company registration and registered office (**`Östhammar`**) are confirmed. Private street address has been removed from public pages and structured data. VAT registration is **Pending** and F-tax (*F-skatt*) is **Not yet verified**; neither VAT nor F-tax claims are displayed on public pages.  
+**CRITICAL:** Review and confirm readiness before pushing/deploying while any **Mandatory Launch Blocker** in Sections 1–3 remains open.
 
 ---
 
 ## 1. Corporate, Tax & Legal Prerequisites
 
 ### Completed
-- [x] **Bolagsverket company registration completed:** Verified legal entity **`GeoX Sweden AB`**, organization number **`559613-7322`** and company address **`Villavägen 54, 747 30 Alunda`** updated across [`company-config.js`](company-config.js), HTML static fallbacks, footer, SEO metadata, Open Graph and JSON-LD in [`index.html`](index.html) and [`sv.html`](sv.html).
+- [x] **Bolagsverket company registration & registered office verified:** Legal entity **`GeoX Sweden AB`**, organization number **`559613-7322`** and verified registered office **`Östhammar`** updated across [`company-config.js`](company-config.js), HTML static fallbacks, footer, SEO metadata, Open Graph and JSON-LD in [`index.html`](index.html), [`sv.html`](sv.html), [`privacy.html`](privacy.html) and [`privacy-sv.html`](privacy-sv.html) (private street address removed).
 - [x] **Placeholder warnings removed:** `pendingVerification: false` set in [`company-config.js`](company-config.js) and preliminary warning banners removed from [`index.html`](index.html) and [`sv.html`](sv.html).
 - [x] **No unverified tax claims:** Confirmed zero unverified VAT, `vatID`, or F-tax (*F-skatt*) statements appear anywhere in HTML, footer or JSON-LD.
+- [x] **WCAG AA visual contrast & accessibility:** Updated `--text-secondary` (`#B4C3D6`), `--text-muted` (`#93A6BC`), `--text-tag` (`#A5B6CA`) and `prefers-reduced-motion` handling in [`style.css`](style.css) and [`main.js`](main.js).
+- [x] **Restidsanalys alignment:** Updated status badge to **`Commercial Pilot`** / **`Kommersiell pilot`** and aligned description, tags and JSON-LD (`creator`/`copyrightHolder` -> Ronnie Utter; `publisher`/`provider` -> `GeoX Sweden AB`) with `restidsanalys.se`.
+- [x] **Dedicated GeoX Labs pages:** Created [`labs.html`](labs.html), [`labs-sv.html`](labs-sv.html) and [`labs-sitemap.xml`](labs-sitemap.xml) featuring only `Mars Explorer` and `PalaeoCoast` with a clear experimental status & ownership disclaimer, linked solely via a discreet footer link on the company site.
 
-### Mandatory Launch Blockers (Must Resolve Before Going Live)
-- [ ] **Registered office (*säte*) verification:** Verify the official registered office separately with Bolagsverket/articles of association and decide whether to add it to the legal footer and [`company-config.js`](company-config.js) before commercial launch.
+### Mandatory Launch Blockers (Must Resolve Before Commercial Invoicing / Full Launch)
 - [ ] **VAT & F-tax (*F-skatt*) registration status:** VAT registration is **Pending** and F-tax (*F-skatt*) is **Not yet verified**. Confirm invoicing/tax readiness before accepting commercial B2B assignments, and only add VAT/F-tax statements after official Skatteverket approval.
 - [ ] **Legal & employment contract review:** Confirm with legal counsel that the consulting offerings (`FME Form`, `FME Flow`, `ArcGIS Enterprise`, `QGIS`, training), company branding (`GeoX` / `GeoX Sweden AB`) and `Restidsanalys` presentation comply with all existing contractual obligations.
 - [ ] **FME Certification wording verified:** Verify current active certification titles (especially **FME Certified Trainer** partner affiliation rules) in Safe Software's official directory under the new company setup.
-- [ ] **Corporate / IP chain-of-title & operating responsibility (`Restidsanalys`):** Confirm IP rights and operating responsibility (`Ronnie Utter` vs `GeoX Sweden AB` license/assignment) before updating `restidsanalys.se` attribution, and keep excluded non-commercial/free/experimental projects (`KrisGIS`, `Valatlas`, `UtterIDE`, `Mars Explorer`, `PalaeoCoast`, `Sentinel Lab`) separated from `GeoX Sweden AB`.
-- [ ] **Standalone pages preserved:** Confirm `mars.html`, `sealevel.html`, `sealevel-sv.html`, `sentinel.html`, `sentinel-sv.html`, `gis-etl-workflow.html` and `viewer/*` assets remain intact at existing indexed URLs even though removed from the company homepage and navigation.
+- [ ] **Written IP / operator agreement (`Restidsanalys`):** Confirm written IP license/assignment terms between Ronnie Utter and `GeoX Sweden AB` alongside keeping experimental projects (`GeoX Labs`: `Mars Explorer`, `PalaeoCoast`) and unrelated public/experimental sites (`KrisGIS`, `Valatlas`, `UtterIDE`, `Sentinel Lab`) separate from `GeoX Sweden AB`.
+- [x] **Standalone pages preserved:** Confirmed `mars.html`, `sealevel.html`, `sealevel-sv.html`, `sentinel.html`, `sentinel-sv.html`, `gis-etl-workflow.html` and `viewer/*` assets remain intact at existing URLs without deletion or redirects.
 - [x] **Privacy pages & zero tracking:** Created concise English ([`privacy.html`](privacy.html)) and Swedish ([`privacy-sv.html`](privacy-sv.html)) privacy pages linked in the footer, locally hosted `Inter` WOFF2 fonts (`assets/fonts/`) to eliminate third-party font requests, and verified zero tracking cookies, `localStorage`, `sessionStorage`, or analytics scripts on `geox.dev` company pages.
 
 ---
@@ -47,7 +49,7 @@
 ### Mandatory Pre-Launch Checks
 - [ ] Check live local rendering of `index.html`, `sv.html`, `mars.html`, `sealevel.html`, `sealevel-sv.html`, `sentinel.html`, `sentinel-sv.html` and `gis-etl-workflow.html` in desktop & mobile browsers.
 - [ ] Validate updated JSON-LD structured data (`Organization` `name: "GeoX"`, `legalName: "GeoX Sweden AB"`, `identifier: "559613-7322"`) in Google Rich Results Test / Schema.org validator.
-- [ ] Confirm `robots.txt` allows crawling of all public pages (`Allow: /`) without restricting existing project pages, and `sitemap.xml` lists only approved company canonical URLs (`https://geox.dev/`, `https://geox.dev/sv.html`, `https://geox.dev/privacy.html`, `https://geox.dev/privacy-sv.html`).
+- [ ] Confirm `robots.txt` allows crawling of all public pages (`Allow: /`) without restricting existing project pages, and `sitemap.xml` remains commercially focused (`https://geox.dev/`, `https://geox.dev/sv.html`, `https://geox.dev/privacy.html`, `https://geox.dev/privacy-sv.html`), while [`labs-sitemap.xml`](labs-sitemap.xml) stays unsubmitted until explicitly approved.
 
 ### Optional / Post-Launch Improvements (Non-Blocking)
 - [ ] Run Lighthouse (Mobile & Desktop) on the production candidate and consider re-encoding `hero-1080p.mp4` (`5.96 MB`) / `hero-mobile.mp4` (`2.68 MB`) if tighter initial transfer weight is desired.

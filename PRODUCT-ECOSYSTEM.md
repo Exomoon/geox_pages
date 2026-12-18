@@ -1,9 +1,9 @@
 # GeoX Product Ecosystem, Classification & Attribution Plan
 
-**Status:** Draft prepared locally on `feature/company-rebrand` (no live changes applied to `main` or any external website).  
+**Status:** Prepared locally for review before deployment.  
 **Last updated:** 2026-12-18  
 **Owner / Founder:** Ronnie Utter (`support@geox.dev`)  
-**Brand / Legal Entity:** **GeoX** / **`GeoX Sweden AB`** (Org.nr: `559613-7322`, `Villavägen 54, 747 30 Alunda` — company registration completed; VAT pending; F-tax not yet verified; registered office tracked separately)
+**Brand / Legal Entity:** **GeoX** / **`GeoX Sweden AB`** (Org.nr: `559613-7322`, Registered office: `Östhammar, Sweden` — company registration completed; VAT pending; F-tax not yet verified)
 
 ---
 
@@ -11,12 +11,13 @@
 
 At launch, the **GeoX** company homepage (`index.html` / `sv.html`) and navigation (`Services | Products | About | Contact`) feature **only** consulting services operated by **`GeoX Sweden AB`** and **Restidsanalys** as the single featured commercial product.
 
-All non-commercial, free public, experimental and research projects (`KrisGIS`, `Valatlas`, `UtterIDE`, `GeoX Mars Explorer`, `PalaeoCoast`, `Sentinel Lab`) have been **removed from the company homepage, main navigation, homepage footer and homepage JSON-LD** so they are not automatically associated with `GeoX Sweden AB`. At the same time, **all existing standalone project pages, URLs, assets, source code, functionality, domains and `sitemap.xml` entries remain preserved intact** without deletion, disabling, redirects or deindexing. Future projects may be introduced on the company website individually when commercially ready and strategically relevant.
+All non-commercial, free public, experimental and research projects (`KrisGIS`, `Valatlas`, `UtterIDE`, `GeoX Mars Explorer`, `PalaeoCoast`, `Sentinel Lab`) remain **excluded from the company homepage, main navigation and company JSON-LD** so they are not automatically associated with `GeoX Sweden AB`. Selected experimental projects (`GeoX Mars Explorer` and `PalaeoCoast`) are presented on dedicated independent research pages ([`labs.html`](labs.html) / [`labs-sv.html`](labs-sv.html)) attributed solely to **Ronnie Utter**, reachable via a discreet footer link (`GeoX Labs`). At the same time, **all existing standalone project pages, URLs, assets, source code, functionality and domains remain preserved intact** without deletion, disabling, redirects or deindexing. Future projects may be introduced on the company website individually when commercially ready and strategically relevant.
 
 | Asset / Domain | Classification | Featured on Company Homepage? | Standalone Page / URL Preserved? | Ownership / Attribution Guardrail |
 | :--- | :--- | :---: | :---: | :--- |
-| **`geox.dev`** (`index.html`, `sv.html`) | **Commercial Consultancy** | **Yes** *(Services, Restidsanalys, About, Contact)* | **Yes** (`index, follow`) | Brand: **GeoX** · Legal entity: **`GeoX Sweden AB`** (`559613-7322`, registration completed). VAT pending & F-tax unverified (not displayed). Founded by Ronnie Utter. |
-| **`restidsanalys.se`** | **Commercial Product** *(Pilot / PoC — sole featured product at launch)* | **Yes** *(Products section & footer)* | **Yes** *(priority product link)* | Independently developed by **Ronnie Utter**. Corporate attribution prepared separately; IP rights and operating responsibility (`Ronnie Utter` vs `GeoX Sweden AB`) must be confirmed before ownership/operator claims. |
+| **`geox.dev`** (`index.html`, `sv.html`) | **Commercial Consultancy** | **Yes** *(Services, Restidsanalys, About, Contact)* | **Yes** (`index, follow`) | Brand: **GeoX** · Legal entity: **`GeoX Sweden AB`** (`559613-7322`, Registered office: `Östhammar`). VAT pending & F-tax unverified (not displayed). Founded by Ronnie Utter. |
+| **`geox.dev/labs.html`** (`labs-sv.html`) | **Independent Research / Labs** | **No** *(discreet footer link only)* | **Yes** (`index, follow`, separate `labs-sitemap.xml`) | Showcases only `Mars Explorer` & `PalaeoCoast` as independent experimental projects by **Ronnie Utter**; explicitly separated from `GeoX Sweden AB` commercial products/services. |
+| **`restidsanalys.se`** | **Commercial Product** *(Commercial Pilot — sole featured product)* | **Yes** *(Products section & footer)* | **Yes** *(priority product link)* | Developed by **Ronnie Utter** (`creator` / `copyrightHolder`) and offered commercially by **`GeoX Sweden AB`** (`publisher` / `provider`); written IP license/assignment tracked in `LAUNCH-CHECKLIST.md`. |
 | **`krisgis.se`** | **Public Application** *(Free information service)* | **No** *(excluded from company homepage)* | **Yes** *(external Vercel deployment intact)* | Privately developed free public service by **Ronnie Utter** (`kontakt.krisgis@protonmail.com`). Not associated with `GeoX Sweden AB`. |
 | **`valatlas.se`** | **Public Application** *(Free election/budget atlas)* | **No** *(excluded from company homepage)* | **Yes** *(external Vercel deployment intact)* | Privately developed free public information service; independent Vercel runtime intact. Not automatically associated with `GeoX Sweden AB`. |
 | **`mars.geox.dev`** (`mars.html`) | **Experimental / Research** | **No** *(excluded from company homepage)* | **Yes** *(existing indexed `mars.html` & Cloudflare app intact)* | Experimental 3D WebGL planetary lab by Ronnie Utter; not linked from `GeoX Sweden AB` homepage navigation/footer. |
@@ -49,7 +50,7 @@ Once legal IP rights and operating responsibility (`Ronnie Utter` vs `GeoX Swede
 - **Brand:** `GeoX`
 - **Company:** `GeoX Sweden AB` *(registration completed)*
 - **Organization number:** `559613-7322` *(registration completed)*
-- **Registered office:** `[VERIFY_SEPARATELY]` *(pending separate verification)*
+- **Registered office:** `Östhammar` *(verified)*
 - **VAT / F-tax:** *Pending / Not yet verified — do not display until officially approved*
 
 ### Variant A — Commercial Product Footer (e.g. `restidsanalys.se`, prepared separately pending IP & operating responsibility)
@@ -59,7 +60,7 @@ Once legal IP rights and operating responsibility (`Ronnie Utter` vs `GeoX Swede
   <p>
     <strong>Restidsanalys</strong> — Utvecklad av Ronnie Utter ·
     <a href="https://geox.dev/sv.html">GeoX Sweden AB</a>
-    (Org.nr: 559613-7322, Säte: [VERIFIED_REGISTERED_OFFICE])
+    (Org.nr: 559613-7322, Säte: Östhammar)
   </p>
   <p>
     Support: <a href="mailto:support@restidsanalys.se">support@restidsanalys.se</a> ·

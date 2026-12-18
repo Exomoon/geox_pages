@@ -36,12 +36,18 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. Robust video autoplay handling
+  // 3. Robust video autoplay handling (respect reduced-motion preferences)
   const video = document.querySelector('.hero-video');
   if (video) {
-    video.play().catch(() => {
-      // Autoplay blocked (e.g. battery saver mode) — poster displays seamlessly
-    });
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      video.pause();
+      video.removeAttribute('autoplay');
+    } else {
+      video.play().catch(() => {
+        // Autoplay blocked (e.g. battery saver mode) — poster displays seamlessly
+      });
+    }
   }
 
   // 4. Interactive Visual Switcher for Showcase Items (Mars Explorer, etc.)
@@ -63,8 +69,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (targetImg && src) {
           const sourceEl = targetImg.parentElement?.querySelector('source[type="image/webp"]');
-          if (sourceEl && webp) {
-            sourceEl.srcset = webp;
+          if (sourceEl) {
+            if (webp) {
+              sourceEl.setAttribute('srcset', webp);
+            } else {
+              sourceEl.removeAttribute('srcset');
+            }
           }
           targetImg.src = src;
           if (alt) targetImg.alt = alt;
@@ -88,7 +98,7 @@ document.addEventListener('DOMContentLoaded', () => {
       companyName: cfg.companyName,
       brandName: cfg.brandName,
       orgNumber: cfg.orgNumber,
-      address: cfg.address,
+      registeredOffice: lang === 'sv' ? cfg.registeredOfficeSv : cfg.registeredOfficeEn,
       country: lang === 'sv' ? cfg.countrySv : cfg.countryEn,
       email: cfg.email,
       founderName: cfg.founderName,
