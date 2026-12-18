@@ -56,9 +56,10 @@
 4. **Canonical, Hreflang & Error Fixes:**
    - Normalized `index.html` canonical to `https://geox.dev/` and added reciprocal `hreflang` (`en`, `sv`, `x-default`) across `index.html` ↔ `sv.html`, `sealevel.html` ↔ `sealevel-sv.html`, `sentinel.html` ↔ `sentinel-sv.html`, plus self+default `hreflang` on `mars.html` & `gis-etl-workflow.html`.
    - Fixed `gis-etl-workflow.html`: removed dead `theme.js`, pointed `og:image`/`twitter:image` to `https://geox.dev/assets/sentinel-preview.png` (verified existing asset), and added screen-reader-only `<h2>` before `<h3>`.
-5. **Performance & Image Optimization:**
+5. **Performance, Image & Hero Video Optimization:**
    - Generated WebP siblings for preview images (keeping original PNG/JPGs intact for Open Graph fallback), reducing `restidsanalys-preview.png` (`2,166.7 KB` -> `.webp` `207.6 KB`, **-90%**).
-   - After removing non-commercial projects from the company homepage, only `restidsanalys-preview.webp` (`2558x1318`, `loading="lazy"`, `decoding="async"`, `<picture>`) loads on the homepage; `hero-video` uses `preload="metadata"`.
+   - Updated homepage hero (`index.html`, `sv.html`) to use a crisp ultra-high-resolution still frame from the Tatacoa Desert aerial footage (`<picture>` selecting `assets/video/tatacoa-hero-1440p.webp` `1.5 MB` `2560×1440` on large desktop/4K or `tatacoa-hero-1080p.webp` `774 KB` `1920×1080` on smaller viewports, with `tatacoa-hero-1440p.jpg` fallback and `tatacoa-poster.jpg` `923 KB` for Open Graph; zero video bitrate waviness, zero unnecessary bandwidth).
+   - **Source & License Attribution:** Pexels video *Desierto La Tatacoa* (`https://www.pexels.com/video/desierto-la-tatacoa-16135731/`), creator **Andres Daza** (published 2023-03-29), Pexels License (free commercial use, no attribution required). Local `2560×1440` master archived at `assets/video/masters/16135731-uhd_2560_1440_25fps.mp4` (gitignored). Previous assets (`hero-1080p.mp4`, `hero-mobile.mp4`, `hero-poster.jpg`) are retained untouched for instant rollback and for `labs.html` / `labs-sv.html`.
 6. **Pre-Launch Robots & Access Control Note:**
    - Local `robots.txt` retains `Allow: /` + `Sitemap: https://geox.dev/sitemap.xml` (neither live `robots.txt` nor live `sitemap.xml` has been modified). Any future non-local staging site must use authentication (HTTP Auth / SSO / IP restriction) rather than `robots.txt` or `noindex`.
 

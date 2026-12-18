@@ -36,8 +36,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. Robust video autoplay handling (respect reduced-motion preferences)
-  const video = document.querySelector('.hero-video');
+  // 3. Robust video autoplay handling (for pages with hero video such as GeoX Labs; respects reduced motion)
+  const video = document.querySelector('video.hero-video');
   if (video) {
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) {
@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
       video.removeAttribute('autoplay');
     } else {
       video.play().catch(() => {
-        // Autoplay blocked (e.g. battery saver mode) — poster displays seamlessly
+        // Autoplay blocked — poster displays seamlessly
       });
     }
   }

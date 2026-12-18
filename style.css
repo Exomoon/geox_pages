@@ -353,6 +353,21 @@ button {
   opacity: 0.85;
 }
 
+.hero-still-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-section--tatacoa .hero-still,
+.hero-section--tatacoa .hero-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% 54%;
+  opacity: 0.97;
+}
+
 .hero-overlay {
   position: absolute;
   inset: 0;
@@ -362,6 +377,53 @@ button {
     linear-gradient(90deg, rgba(3, 7, 13, 0.94) 0%, rgba(3, 7, 13, 0.65) 42%, rgba(3, 7, 13, 0.22) 72%, transparent 100%),
     linear-gradient(180deg, transparent 0%, rgba(3, 7, 13, 0.05) 26%, rgba(3, 7, 13, 0.3) 54%, rgba(3, 7, 13, 0.78) 78%, rgba(3, 7, 13, 0.98) 92%, #03070D 100%),
     radial-gradient(ellipse 75% 55% at 75% 22%, rgba(56, 189, 248, 0.12), transparent 60%);
+}
+
+/* Graduated dark navy scrim for warm geological landscape: crisp text contrast left, vivid canyon relief right */
+.hero-section--tatacoa .hero-overlay {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3, 8, 17, 0.92) 0%,
+      rgba(5, 12, 24, 0.82) 34%,
+      rgba(6, 15, 29, 0.51) 51%,
+      rgba(5, 12, 23, 0.12) 74%,
+      rgba(4, 10, 20, 0.04) 94%,
+      rgba(3, 8, 17, 0.42) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(3, 7, 13, 0.51) 0%,
+      rgba(3, 7, 13, 0.07) 17%,
+      rgba(3, 7, 13, 0.02) 56%,
+      rgba(3, 7, 13, 0.54) 78%,
+      rgba(3, 7, 13, 0.94) 93%,
+      #03070D 100%
+    );
+}
+
+@media (min-aspect-ratio: 2/1) {
+  .hero-section--tatacoa .hero-still,
+  .hero-section--tatacoa .hero-video {
+    object-position: 54% 62%;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section--tatacoa .hero-still,
+  .hero-section--tatacoa .hero-video {
+    object-position: 64% 56%;
+  }
+  .hero-section--tatacoa .hero-overlay {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(3, 8, 17, 0.77) 0%,
+        rgba(5, 12, 24, 0.64) 46%,
+        rgba(4, 10, 20, 0.78) 76%,
+        #03070D 100%
+      );
+  }
 }
 
 .hero-container {

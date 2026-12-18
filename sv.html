@@ -26,7 +26,7 @@
   <meta property="og:site_name" content="GeoX">
   <meta property="og:locale" content="sv_SE">
   <meta property="og:locale:alternate" content="en_US">
-  <meta property="og:image" content="https://geox.dev/assets/video/hero-poster.jpg">
+  <meta property="og:image" content="https://geox.dev/assets/video/tatacoa-poster.jpg">
   <meta property="og:image:width" content="1920">
   <meta property="og:image:height" content="1080">
 
@@ -35,10 +35,12 @@
   <meta name="twitter:title" content="GeoX | GIS, FME, Geografisk Analys &amp; Dataintegration">
   <meta name="twitter:description"
     content="Tekniken bakom kartan. Specialistkonsult inom GIS, FME, geografisk analys, dataintegration och systemutveckling – GeoX Sweden AB.">
-  <meta name="twitter:image" content="https://geox.dev/assets/video/hero-poster.jpg">
+  <meta name="twitter:image" content="https://geox.dev/assets/video/tatacoa-poster.jpg">
 
-  <!-- Typography: Locally hosted Inter in style.css (no external font requests) -->
-  <link rel="stylesheet" href="style.css?v=20261218-co">
+  <!-- Immediate hero image preload & locally hosted stylesheet -->
+  <link rel="preload" as="image" href="assets/video/tatacoa-hero-1440p.webp" media="(min-width: 1281px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/video/tatacoa-hero-1080p.webp" media="(max-width: 1280px)" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=20261218-still1">
 
   <script type="application/ld+json">
   {
@@ -176,12 +178,13 @@
 
   <main>
     <!-- Cinematic Hero -->
-    <section class="hero-section">
+    <section class="hero-section hero-section--tatacoa">
       <div class="hero-media" aria-hidden="true">
-        <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="assets/video/hero-poster.jpg">
-          <source src="assets/video/hero-mobile.mp4" type="video/mp4" media="(max-width: 768px)">
-          <source src="assets/video/hero-1080p.mp4" type="video/mp4">
-        </video>
+        <picture class="hero-still-picture">
+          <source srcset="assets/video/tatacoa-hero-1440p.webp" media="(min-width: 1281px)" type="image/webp">
+          <source srcset="assets/video/tatacoa-hero-1080p.webp" type="image/webp">
+          <img class="hero-still" src="assets/video/tatacoa-hero-1440p.jpg" width="2560" height="1440" alt="" decoding="sync" fetchpriority="high">
+        </picture>
         <div class="hero-overlay"></div>
       </div>
 
@@ -448,7 +451,7 @@
   </footer>
 
   <script src="company-config.js?v=20261218-co"></script>
-  <script src="main.js?v=20261218-co"></script>
+  <script src="main.js?v=20261218-still1"></script>
 </body>
 
 </html>

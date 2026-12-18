@@ -52,7 +52,8 @@
 - [ ] Confirm `robots.txt` allows crawling of all public pages (`Allow: /`) without restricting existing project pages, and `sitemap.xml` remains commercially focused (`https://geox.dev/`, `https://geox.dev/sv.html`, `https://geox.dev/privacy.html`, `https://geox.dev/privacy-sv.html`), while [`labs-sitemap.xml`](labs-sitemap.xml) stays unsubmitted until explicitly approved.
 
 ### Optional / Post-Launch Improvements (Non-Blocking)
-- [ ] Run Lighthouse (Mobile & Desktop) on the production candidate and consider re-encoding `hero-1080p.mp4` (`5.96 MB`) / `hero-mobile.mp4` (`2.68 MB`) if tighter initial transfer weight is desired.
+- [ ] Run Lighthouse (Mobile & Desktop) on the production candidate (homepage now uses ultra-high-resolution Tatacoa still `<picture>`: `tatacoa-hero-1440p.webp` `1.5 MB` / `tatacoa-hero-1080p.webp` `774 KB`; previous `hero-1080p.mp4` / `hero-mobile.mp4` / `hero-poster.jpg` retained for rollback and GeoX Labs).
+- [ ] Note: Homepage Tatacoa hero master (`assets/video/masters/16135731-uhd_2560_1440_25fps.mp4`, Pexels ID `16135731` by Andres Daza, Pexels License) is `2560×1440`; swap in the `2720×1530` master later if desired, and keep `assets/video/masters/` gitignored before pushing to GitHub Pages.
 - [ ] Add explicit `width`/`height` and `<picture>` WebP attributes on `sentinel.html`, `sentinel-sv.html` and `mars.html` images.
 - [ ] Refresh `gis-etl-workflow.html` content from the `2026-03-01` Tally waitlist before adding it to `sitemap.xml`.
 
